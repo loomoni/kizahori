@@ -1,0 +1,108 @@
+<odoo>
+
+    <record id="view_pwlhiv_profile_tree" model="ir.ui.view">
+        <field name="name">pwlhiv.profile.tree</field>
+        <field name="model">kh_sza.pwlhiv_profile</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="region"/>
+                <field name="council"/>
+                <field name="facility"/>
+                <field name="reporting_month_year"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_pwlhiv_profile_form" model="ir.ui.view">
+        <field name="name">pwlhiv.profile.form</field>
+        <field name="model">kh_sza.pwlhiv_profile</field>
+        <field name="arch" type="xml">
+            <form string="PWLHIV Profile Form">
+                <header>
+                    <button name="button_offer_accepted" string="Offer Accepted"
+                            states="draft"
+                            class="oe_highlight"
+                            type="object"/>
+
+                    <button name="button_offer_rejected" string="Rejected"
+                            states="draft"
+                            class="oe_highlight"
+                            type="object"/>
+
+                    <button name="button_offer_cancelled" string="Cancel"
+                            states="draft"
+                            class="oe_highlight"
+                            type="object"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,accept,reject,cancel"
+                           statusbar_colors="{'KEY_IS_STATE':'VALUE_IS_COLOR'}"/>
+                </header>
+                <sheet>
+                    <group string="General Information">
+                        <group>
+                            <field name="region"/>
+                            <field name="council"/>
+                            <field name="ward"/>
+                        </group>
+                        <group>
+                            <field name="facility"/>
+                            <field name="clinical_ip_name"/>
+                            <field name="reporting_month_year"/>
+                        </group>
+                    </group>
+
+                    <group string="Focal Person">
+                        <group>
+                            <field name="focal_person_name"/>
+                            <field name="focal_person_title"/>
+                        </group>
+
+                        <group>
+                            <field name="focal_person_contact"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="PWLHIV Profiles">
+                            <field name="line_ids">
+                                <tree>
+                                    <field name="pwlhiv_ctc_id"/>
+                                    <field name="pwlhiv_dob"/>
+                                    <field name="pwlhiv_sex"/>
+                                    <field name="date_started_art"/>
+                                    <field name="ccw_name"/>
+                                    <field name="accepted_enrollment"/>
+                                    <field name="pwlhiv_enrolled"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="pwlhiv_ctc_id"/>
+                                            <field name="pwlhiv_dob"/>
+                                            <field name="pwlhiv_sex"/>
+                                        </group>
+                                        <group>
+                                            <field name="date_started_art"/>
+                                            <field name="ccw_name"/>
+                                            <field name="accepted_enrollment"/>
+                                            <field name="pwlhiv_enrolled"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pwlhiv_profile" model="ir.actions.act_window">
+        <field name="name">PWLHIV Profiles</field>
+        <field name="res_model">kh_sza.pwlhiv_profile</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,318 @@
+<odoo>
+    <data>
+
+        <record id="kizazi_hodari_security_category" model="ir.module.category">
+            <field name="name">Kizazi Hodari</field>
+            <field name="sequence" eval="1"/>
+        </record>
+
+        <record id="health_informatics_coordinator" model="res.groups">
+            <field name="name">Health informatics coordinator</field>
+            <field name="category_id" ref="kizazi_hodari_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user can read and create own records</field>
+        </record>
+
+        <record id="hiv_integration_manager" model="res.groups">
+            <field name="name">HIV integration manager</field>
+            <field name="category_id" ref="kizazi_hodari_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user can read and create own records</field>
+        </record>
+
+        <record id="case_management_manager" model="res.groups">
+            <field name="name">Case management manager</field>
+            <field name="category_id" ref="kizazi_hodari_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user can read and create own inventory records</field>
+        </record>
+
+        <record id="mel_director_and_senior_mel" model="res.groups">
+            <field name="name">MEL director &amp; Senior MEL</field>
+            <field name="category_id" ref="kizazi_hodari_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user can read and create own inventory records</field>
+        </record>
+
+        <record id="zonal_mel_manager_and_case_offer" model="res.groups">
+            <field name="name">Zonal Manager, Zonal M&amp;E, Zonal Case Offer</field>
+            <field name="category_id" ref="kizazi_hodari_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user can read and create own inventory records</field>
+        </record>
+
+        <record id="cso_mel_ids" model="res.groups">
+            <field name="name">CSO Monitoring Evaluation &amp; learning</field>
+            <field name="category_id" ref="kizazi_hodari_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user can read and create own inventory records</field>
+        </record>
+
+        <record id="data_clerk_group" model="res.groups">
+            <field name="name">CSO Dataclerk</field>
+            <field name="category_id" ref="kizazi_hodari_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user can read and create own dms records</field>
+        </record>
+
+        <record id="hio_mande_id" model="res.groups">
+            <field name="name">HIO</field>
+            <field name="category_id" ref="kizazi_hodari_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user can read and create own offers records</field>
+        </record>
+
+        <!--        <record id="offer_register_rule_data_clerk" model="ir.rule">-->
+        <!--            <field name="name">Offer Register: Only Own Region/Ward/Council</field>-->
+        <!--            <field name="model_id" ref="beneficiary_enrollment.model_offer_register"/>-->
+        <!--            <field name="domain_force">-->
+        <!--                [('region_id', '=', user.region_id.id),-->
+        <!--                ('council_id', '=', user.council_id.id)]-->
+        <!--            </field>-->
+        <!--            <field name="groups" eval="[(4, ref('beneficiary_enrollment.data_clerk_group'))]"/>-->
+        <!--            <field name="perm_read" eval="True"/>-->
+        <!--            <field name="perm_write" eval="True"/>-->
+        <!--            <field name="perm_create" eval="True"/>-->
+        <!--            <field name="perm_unlink" eval="False"/>-->
+        <!--        </record>-->
+
+
+        <!--        <record id="beneficiary_profile_rule_data_clerk" model="ir.rule">-->
+        <!--            <field name="name">Beneficiary Profile: Only Own Region/Ward/Council</field>-->
+        <!--            <field name="model_id" ref="beneficiary_enrollment.model_beneficiary_profile"/>-->
+        <!--            <field name="domain_force">-->
+        <!--                [('region_id', '=', user.region_id.id),-->
+        <!--                ('council_id', '=', user.council_id.id)]-->
+        <!--            </field>-->
+        <!--            <field name="groups" eval="[(4, ref('beneficiary_enrollment.data_clerk_group'))]"/>-->
+        <!--            <field name="perm_read" eval="True"/>-->
+        <!--            <field name="perm_write" eval="True"/>-->
+        <!--            <field name="perm_create" eval="True"/>-->
+        <!--            <field name="perm_unlink" eval="False"/>-->
+        <!--        </record>-->
+
+        <!--        &lt;!&ndash; Record Rule: Beneficiary Enrollment &ndash;&gt;-->
+        <!--        <record id="beneficiary_enrollment_rule_data_clerk" model="ir.rule">-->
+        <!--            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>-->
+        <!--            <field name="model_id" ref="beneficiary_enrollment.model_beneficiary_enrollment"/>-->
+        <!--            <field name="domain_force">-->
+        <!--                [('region_id', '=', user.region_id.id),-->
+        <!--                ('council_id', '=', user.council_id.id)]-->
+        <!--            </field>-->
+        <!--            <field name="groups" eval="[(4, ref('beneficiary_enrollment.data_clerk_group'))]"/>-->
+        <!--            <field name="perm_read" eval="True"/>-->
+        <!--            <field name="perm_write" eval="True"/>-->
+        <!--            <field name="perm_create" eval="True"/>-->
+        <!--            <field name="perm_unlink" eval="False"/>-->
+        <!--        </record>-->
+
+        <!--        sample start -->
+        <record id="beneficiary_offer_rule_hio" model="ir.rule">
+            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_offer_register"/>
+            <field name="domain_force">
+                [('region_id', 'in', user.region_id.ids),
+                ('council_id', 'in', user.council_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.hio_mande_id'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!--        sample end -->
+
+
+        <!-- Offer ir Rules -->
+        <record id="offer_register_rule_data_clerk" model="ir.rule">
+            <field name="name">Offer Register: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_offer_register"/>
+            <field name="domain_force">
+                [('council_id', 'in', user.council_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.data_clerk_group'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="offer_register_rule_zonal_manager" model="ir.rule">
+            <field name="name">Offer Register: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_offer_register"/>
+            <field name="domain_force">
+                [('region_id', 'in', user.region_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.zonal_mel_manager_and_case_offer'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+
+        <record id="offer_register_rule_case_managers" model="ir.rule">
+            <field name="name">Offer Register: Case Managers (All Records)</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_offer_register"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.case_management_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="beneficiary_profile_rule_data_clerk" model="ir.rule">
+            <field name="name">Beneficiary Profile: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_beneficiary_profile"/>
+            <field name="domain_force">
+                [('council_id', 'in', user.council_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.data_clerk_group'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="beneficiary_offer_rule_hio" model="ir.rule">
+            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_offer_register"/>
+            <field name="domain_force">
+                [('region_id', 'in', user.region_id.ids),
+                ('council_id', 'in', user.council_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.hio_mande_id'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+
+        <!-- Beneficiary enrollment ir rules-->
+        <record id="beneficiary_enrollment_rule_data_clerk" model="ir.rule">
+            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_beneficiary_enrollment"/>
+            <field name="domain_force">
+                [('council_id', 'in', user.council_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.data_clerk_group'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="beneficiary_enrollment_rule_hio" model="ir.rule">
+            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_beneficiary_enrollment"/>
+            <field name="domain_force">
+                [('council_id', 'in', user.council_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.hio_mande_id'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="beneficiary_offer_rule_zonal_manager" model="ir.rule">
+            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_offer_register"/>
+            <field name="domain_force">
+                [('region_id', 'in', user.region_id.ids),
+                ('council_id', 'in', user.council_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.zonal_mel_manager_and_case_offer'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="beneficiary_enrollment_rule_zonal" model="ir.rule">
+            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_beneficiary_enrollment"/>
+            <field name="domain_force">
+                [('region_id', 'in', user.region_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.zonal_mel_manager_and_case_offer'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="beneficiary_enrollment_rule_mel" model="ir.rule">
+            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>
+            <field name="model_id" ref="beneficiary_enrollment.model_beneficiary_enrollment"/>
+            <field name="domain_force">
+                [('region_id', 'in', user.region_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('beneficiary_enrollment.mel_director_and_senior_mel'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!--  case plan ir rule start -->
+<!--        <record id="case_plan_rule_data_clerk" model="ir.rule">-->
+<!--            <field name="name">Case Plan: Only Own Region/Ward/Council</field>-->
+<!--            <field name="model_id" ref="beneficiary_enrollment.model_child_service_plan"/>-->
+<!--            <field name="domain_force">-->
+<!--                [('council_id', 'in', user.council_id.ids)]-->
+<!--            </field>-->
+<!--            <field name="groups" eval="[(4, ref('beneficiary_enrollment.data_clerk_group'))]"/>-->
+<!--            <field name="perm_read" eval="True"/>-->
+<!--            <field name="perm_write" eval="True"/>-->
+<!--            <field name="perm_create" eval="True"/>-->
+<!--            <field name="perm_unlink" eval="False"/>-->
+<!--        </record>-->
+
+<!--        <record id="child_service_plan_rule_zonal_manager" model="ir.rule">-->
+<!--            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>-->
+<!--            <field name="model_id" ref="beneficiary_enrollment.model_child_service_plan"/>-->
+<!--            <field name="domain_force">-->
+<!--                [('region_id', 'in', user.region_id.ids),-->
+<!--                ('council_id', 'in', user.council_id.ids)]-->
+<!--            </field>-->
+<!--            <field name="groups" eval="[(4, ref('beneficiary_enrollment.zonal_mel_manager_and_case_offer'))]"/>-->
+<!--            <field name="perm_read" eval="True"/>-->
+<!--            <field name="perm_write" eval="True"/>-->
+<!--            <field name="perm_create" eval="True"/>-->
+<!--            <field name="perm_unlink" eval="False"/>-->
+<!--        </record>-->
+
+<!--        <record id="child_service_plan_rule_zonal" model="ir.rule">-->
+<!--            <field name="name">Beneficiary Enrollment: Only Own Region/Ward/Council</field>-->
+<!--            <field name="model_id" ref="beneficiary_enrollment.model_child_service_plan"/>-->
+<!--            <field name="domain_force">-->
+<!--                [('region_id', 'in', user.region_id.ids)]-->
+<!--            </field>-->
+<!--            <field name="groups" eval="[(4, ref('beneficiary_enrollment.zonal_mel_manager_and_case_offer'))]"/>-->
+<!--            <field name="perm_read" eval="True"/>-->
+<!--            <field name="perm_write" eval="True"/>-->
+<!--            <field name="perm_create" eval="True"/>-->
+<!--            <field name="perm_unlink" eval="False"/>-->
+<!--        </record>-->
+
+<!--        <record id="model_child_service_plan_rule_mel" model="ir.rule">-->
+<!--            <field name="name">child service plan: Only Own Region/Ward/Council</field>-->
+<!--            <field name="model_id" ref="beneficiary_enrollment.model_child_service_plan"/>-->
+<!--            <field name="domain_force">-->
+<!--                [('region_id', 'in', user.region_id.ids)]-->
+<!--            </field>-->
+<!--            <field name="groups" eval="[(4, ref('beneficiary_enrollment.mel_director_and_senior_mel'))]"/>-->
+<!--            <field name="perm_read" eval="True"/>-->
+<!--            <field name="perm_write" eval="True"/>-->
+<!--            <field name="perm_create" eval="True"/>-->
+<!--            <field name="perm_unlink" eval="False"/>-->
+<!--        </record>-->
+        <!--        case plan ir rule end -->
+
+
+    </data>
+</odoo>

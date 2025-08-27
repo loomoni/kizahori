@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    Country Section Starts -->
+    <record id="view_configuration_country_tree" model="ir.ui.view">
+        <field name="name">configuration.country.tree</field>
+        <field name="model">configuration.country</field>
+        <field name="arch" type="xml">
+            <tree string="Beneficiary Enrollment">
+                <field name="country"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_configuration_country_form" model="ir.ui.view">
+        <field name="name">configuration.country.form</field>
+        <field name="model">configuration.country</field>
+        <field name="arch" type="xml">
+            <form string="Configuration Country">
+                <sheet>
+                    <group>
+                        <field name="country"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Zone" name="Zone">
+                            <field name="zone_line_ids">
+                                <tree editable="True">
+                                    <field name="zone"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="zone"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuration_country" model="ir.actions.act_window">
+        <field name="name">Configuration Country</field>
+        <field name="res_model">configuration.country</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    Country Section Starts -->
+
+</odoo>

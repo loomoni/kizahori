@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dms_access_db" model="ir.actions.act_window">
+        <field name="name">Uploaded CTC2 Export files</field>
+        <field name="res_model">dms.access.db</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="dms_access_db_form" model="ir.ui.view">
+        <field name="name">dms.access.db.form</field>
+        <field name="model">dms.access.db</field>
+        <field name="arch" type="xml">
+
+            <form string="reporting_profile Form">
+                  <header>
+                    <button name="upload_data" string="Upload CTC2 database export file" class="oe_highlight"
+                            type="object"/>
+                </header>
+
+                <group>
+                    <field name="uploaded_date"/>
+                    <field name="hfr_code"/>
+                </group>
+                <notebook>
+                    <page string="Clients">
+                            <group>
+                    <field name="uploaded_clients_ids">
+                        <tree string="Clients Details" editable="bottom" delete="false" create="false" edit="false">
+                            <field name="ctc_id"/>
+                            <field name="dob"/>
+                            <field name="sex"/>
+                            <field name="date_diagnosed_hiv"/>
+                            <field name="date_confirmed_hiv_positive"/>
+                            <field name="date_started_art"/>
+                            <field name="biometric_date"/>
+                        </tree>
+                    </field>
+                </group>
+                    </page>
+                    <page string="Visits">
+                            <group>
+                    <field name="uploaded_visits_ids">
+                        <tree string="Clients visits" editable="bottom" delete="false" create="false" edit="false">
+                            <field name="PatientID"/>
+<!--                            <field name="council_id"/>-->
+                            <field name="VisitDate"/>
+                            <field name="Weight"/>
+                            <field name="NowPregnant"/>
+                            <field name="TBScreeningID"/>
+                            <field name="TBRXIPTID"/>
+                            <field name="ARVStatusCode"/>
+                            <field name="ARVReasonCode"/>
+                            <field name="ARVCode"/>
+                            <field name="NutritionalStatusID"/>
+                            <field name="NutritionalSupplementID"/>
+                            <field name="Complications"/>
+                            <field name="RelevantCoMedication"/>
+                            <field name="WHOStage"/>
+                            <field name="FunctionalStatusCode"/>
+                            <field name="ARVAdherenceCode"/>
+                            <field name="EligibilityReasonCode"/>
+                            <field name="NumDaysDispensed"/>
+                            <field name="VisitTypeCode"/>
+                        </tree>
+                    </field>
+                </group>
+                    </page>
+                    <page string="Appointment">
+                            <group>
+                    <field name="uploaded_appointments_ids">
+                        <tree string="Clients appointments" editable="bottom" delete="false" create="false" edit="false">
+                            <field name="patient_id"/>
+<!--                            <field name="council_id"/>-->
+                            <field name="date_of_appointment"/>
+                            <field name="date_appointment_given"/>
+                            <field name="cancelled"/>
+                            <field name="notes"/>
+                        </tree>
+                    </field>
+                </group>
+                    </page>
+                         <page string="Tests">
+                            <group>
+                    <field name="uploaded_tests_ids">
+                        <tree string="Clients appointments" editable="bottom" delete="false" create="false" edit="false">
+                            <field name="PatientID"/>
+<!--                            <field name="council_id"/>-->
+                            <field name="TestDate"/>
+                        </tree>
+                    </field>
+                </group>
+                    </page>
+
+                     <page string="HEI">
+                            <group>
+                    <field name="uploaded_hei_ids">
+                        <tree string="HEI list" editable="bottom" delete="false" create="false" edit="false">
+                            <field name="hei_id"/>
+<!--                            <field name="council_id"/>-->
+                            <field name="dob"/>
+                        </tree>
+                    </field>
+                </group>
+                    </page>
+                </notebook>
+
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="dms_access_db_tree_view" model="ir.ui.view">
+        <field name="name">dms.access.db.tree.view</field>
+        <field name="model">dms.access.db</field>
+        <field name="arch" type="xml">
+            <tree string="Reports">
+                <field name="uploaded_date"/>
+                    <field name="hfr_code"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

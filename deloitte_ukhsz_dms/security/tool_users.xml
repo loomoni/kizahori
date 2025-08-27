@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+
+        <record id="module_reporting_tool_management" model="ir.module.category">
+            <field name="name">Reporting Tool Management</field>
+            <field name="sequence">26</field>
+        </record>
+
+       <record id="group_tool_admin" model="res.groups">
+            <field name="name">Tool Admin</field>
+            <field name="category_id" ref="module_reporting_tool_management"/>
+        </record>
+
+         <record id="group_cso" model="res.groups">
+            <field name="name">CSO</field>
+            <field name="category_id" ref="module_reporting_tool_management"/>
+        </record>
+        <record id="group_me_staff" model="res.groups">
+            <field name="name">ME</field>
+            <field name="category_id" ref="module_reporting_tool_management"/>
+        </record>
+
+
+
+    </data>
+</odoo>

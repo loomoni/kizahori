@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dms_file_upload" model="ir.actions.act_window">
+        <field name="name">File Upload</field>
+        <field name="res_model">dms.file.upload</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="dms_file_upload_form" model="ir.ui.view">
+        <field name="name">dms.file.upload.form</field>
+        <field name="model">dms.file.upload</field>
+        <field name="arch" type="xml">
+
+            <form string="File Form">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="partner_id"/>
+                        <field name="file_type"/>
+                        <field name="attachment"/>
+                         <field name="reporting_month"/>
+
+                    </group>
+                    <group>
+                        <button name="action_upload_document" string="Upload File" class="oe_highlight"
+                                type="object"/>
+                    </group>
+
+                       <notebook>
+                    <page string="Clients">
+
+                    <field name="uploaded_txcurr_ids">
+                        <tree string="TXCURR" editable="bottom" delete="false" create="false" edit="false">
+                            <field name="financial_year"/>
+                            <field name="financial_year_quoter"/>
+                            <field name="reporting_month"/>
+                            <field name="ctc_id"/>
+                            <field name="dob"/>
+                            <field name="sex"/>
+                            <field name="date_diagnosed_hiv"/>
+                            <field name="date_confirmed_hiv_positive"/>
+                            <field name="date_started_art"/>
+                            <field name="biometric_enrollment_date"/>
+                            <field name="follow_up_status"/>
+                        </tree>
+                    </field>
+
+                    </page>
+                       </notebook>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="dms_file_upload_tree_view" model="ir.ui.view">
+        <field name="name">dms.file.upload.tree.view</field>
+        <field name="model">dms.file.upload</field>
+        <field name="arch" type="xml">
+            <tree string="Reports">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="file_type"/>
+                <field name="financial_year"/>
+                <field name="financial_year_quarter"/>
+                <field name="reporting_month"/>
+                <field name="status"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

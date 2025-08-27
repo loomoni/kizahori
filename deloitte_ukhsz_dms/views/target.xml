@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dms_target_list" model="ir.actions.act_window">
+        <field name="name">Project Targets</field>
+        <field name="res_model">dms.target</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="dms_target_form" model="ir.ui.view">
+        <field name="name">dms.target.form</field>
+        <field name="model">dms.target</field>
+        <field name="arch" type="xml">
+
+            <form string="Target Form">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="beneficiary_group_type"/>
+                        <field name="financial_year_id"/>
+                        <field name="zone_id"/>
+                        <field name="region_id"/>
+                        <field name="council_id"/>
+                        <field name="target"/>
+
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="dms_target_tree_view" model="ir.ui.view">
+        <field name="name">dms.target.tree.view</field>
+        <field name="model">dms.target</field>
+        <field name="arch" type="xml">
+            <tree string="Targets">
+                <field name="name"/>
+                <field name="beneficiary_group_type"/>
+                <field name="financial_year_id"/>
+                <field name="zone_id"/>
+                <field name="region_id"/>
+                <field name="council_id"/>
+                <field name="target"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

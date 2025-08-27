@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ir_process_hei_list" model="ir.cron">
+            <field name="name">HEI LIST: uploading</field>
+            <field name="model_id" ref="model_dms_file_upload"/>
+            <field name="type">ir.actions.server</field>
+            <field name="state">code</field>
+            <field name="code">model.read_hei_list()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+          <record id="ir_process_uploaded_file" model="ir.cron">
+            <field name="name">TXCURR Data: process uploaded data</field>
+            <field name="model_id" ref="model_dms_file_upload"/>
+            <field name="type">ir.actions.server</field>
+            <field name="state">code</field>
+            <field name="code">model.read_excel_file()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+    </data>
+</odoo>

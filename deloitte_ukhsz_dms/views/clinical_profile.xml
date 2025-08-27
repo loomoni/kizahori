@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_clinical_profile_list" model="ir.actions.act_window">
+        <field name="name">Clinical profiles</field>
+        <field name="res_model">clinical.profile</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="clinical_profile_form" model="ir.ui.view">
+        <field name="name">clinical.profile.form</field>
+        <field name="model">clinical.profile</field>
+        <field name="arch" type="xml">
+
+            <form string="Clinical profile Form">
+                <sheet>
+                    <group>
+                        <field name="Region"/>
+                        <field name="Council"/>
+                        <field name="Facility"/>
+                        <field name="HFRCode"/>
+                        <field name="PatientID"/>
+                        <field name="LastVisitDate"/>
+                        <field name="ExpectedNextVisitDate"/>
+                        <field name="LastStatus"/>
+                        <field name="DateOfBirth"/>
+                        <field name="Sex"/>
+
+
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="clinical_profile_tree_view" model="ir.ui.view">
+        <field name="name">clinical.tree.view</field>
+        <field name="model">clinical.profile</field>
+        <field name="arch" type="xml">
+            <tree string="HVL Report">
+                <field name="Region"/>
+                <field name="Council"/>
+                <field name="Facility"/>
+                <field name="HFRCode"/>
+                <field name="PatientID"/>
+                <field name="LastVisitDate"/>
+                <field name="ExpectedNextVisitDate"/>
+                <field name="Sex"/>
+                <field name="Days"/>
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

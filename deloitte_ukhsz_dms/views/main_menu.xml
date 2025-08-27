@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+            id="main_bems_id"
+            name="Services"
+            sequence="173"
+
+    />
+
+       <menuitem
+            id="main_dms_clinical_id"
+            name="Clinical Data"
+            sequence="174"
+
+    />
+      <menuitem
+            id="dashboards_new_id"
+            name="Overview"
+            sequence="1"
+            parent="main_dms_clinical_id"
+            action="action_dms_dashboard"
+    />
+           <menuitem
+            id="dms_hei_list_id"
+            name="HEI List"
+            sequence="2"
+            parent="main_dms_clinical_id"
+            action="action_dms_hei_list"
+
+    />
+             <menuitem
+            id="dms_clinical_list_id"
+            name="Patient List"
+            sequence="3"
+            parent="main_dms_clinical_id"
+            action="action_dms_clhiv_list"
+
+    />
+<!--         <menuitem-->
+<!--            id="dms_pwlhiv_list_id"-->
+<!--            name="Patient List"-->
+<!--            sequence="3"-->
+<!--            parent="main_dms_clinical_id"-->
+<!--            action="action_dms_pwlhiv_list"-->
+
+<!--    />-->
+        <menuitem
+            id="main_confi_id"
+            name="Configurations"
+            sequence="180"
+            groups="beneficiary_enrollment.health_informatics_coordinator"
+
+
+    />
+        <menuitem
+            id="dms_targets_list_id"
+            name="Targets"
+            sequence="9"
+            parent="main_confi_id"
+            action="action_dms_target_list"
+
+    />
+
+
+    <menuitem
+            id="dms_services_domain_list_id"
+            name="Services Domains"
+            sequence="15"
+            parent="main_bems_id"
+            action="action_dms_service_domain_list"
+
+    />
+        <menuitem
+            id="dms_ussd_main_menu_list_id"
+            name="USSD Main Menu"
+            sequence="16"
+            parent="main_bems_id"
+            action="action_dms_ussd_menu_list"
+
+    />
+
+    <menuitem
+            id="dms_reported_services_list_ids"
+            name="Reported Services"
+            sequence="15"
+            parent="main_bems_id"
+            action="action_dms_reported_services"
+
+    />
+      <menuitem
+            id="action_beneficiary_access_db"
+            name="Uploading"
+            sequence="11"
+            parent="main_confi_id"
+            action="action_dms_access_db"
+
+    />
+    <menuitem
+            id="action_file_upload"
+            name="Upload File"
+            sequence="2"
+            parent="action_beneficiary_access_db"
+            action="action_dms_file_upload"
+
+    />
+
+
+    <menuitem
+            id="financial_year_id"
+            name="Financial Years"
+            sequence="3"
+            parent="main_confi_id"
+            action="action_financial_year_list"
+    />
+
+
+</odoo>

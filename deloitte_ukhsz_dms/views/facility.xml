@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_bems_facility_list" model="ir.actions.act_window">
+        <field name="name">Facilities</field>
+        <field name="res_model">bems.facility</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="bems_facility_form" model="ir.ui.view">
+        <field name="name">bems.facility.form</field>
+        <field name="model">bems.facility</field>
+        <field name="arch" type="xml">
+
+            <form string="Facility Form">
+                <sheet>
+                    <group>
+                   <field name="name"/>
+                        <field name="hfr_code"/>
+                        <field name="region_id"/>
+                        <field name="council_id"/>
+
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="bems_facility_tree_view" model="ir.ui.view">
+        <field name="name">facility.tree.view</field>
+        <field name="model">bems.facility</field>
+        <field name="arch" type="xml">
+            <tree string="Facilities">
+                  <field name="name"/>
+                        <field name="hfr_code"/>
+                        <field name="region_id"/>
+                        <field name="council_id"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

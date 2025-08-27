@@ -1,0 +1,70 @@
+<odoo>
+    <record id="view_case_closure_tree" model="ir.ui.view">
+        <field name="name">case.closure.tree</field>
+        <field name="model">case.closure</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="beneficiary_id"/>
+                <field name="reason"/>
+                <field name="closure_date"/>
+                <field name="case_worker"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_case_closure_form" model="ir.ui.view">
+        <field name="name">case.closure.form</field>
+        <field name="model">case.closure</field>
+        <field name="arch" type="xml">
+            <form string="Case Closure">
+                                <header>
+                    <button name="submit_case_close" string="Close"
+                            states="draft"
+                            class="oe_highlight"
+                            type="object"/>
+
+                    <button name="button_case_cancelled" string="Cancel"
+                            states="draft"
+                            type="object"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,close,cancel"
+                           statusbar_colors="{'KEY_IS_STATE':'VALUE_IS_COLOR'}"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="beneficiary_id"/>
+                            <field name="reason"/>
+                            <field name="closure_date"/>
+                        </group>
+                        <group>
+                            <field name="case_worker"/>
+                            <field name="comment"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_case_closure" model="ir.actions.act_window">
+        <field name="name">Case Closures</field>
+        <field name="res_model">case.closure</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    <menuitem id="menu_case_closure_root" name="Case Management"/>-->
+    <!--    <menuitem id="menu_case_closure_main" name="Case Closures" parent="menu_case_closure_root"/>-->
+    <!--    <menuitem id="menu_case_closure" name="Manage Closures" parent="menu_case_closure_main" action="action_case_closure"/>-->
+
+</odoo>

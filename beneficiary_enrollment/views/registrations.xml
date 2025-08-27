@@ -1,0 +1,1645 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_beneficiary_enrollment_tree" model="ir.ui.view">
+        <field name="name">beneficiary.enrollment.tree</field>
+        <field name="model">beneficiary.enrollment</field>
+        <field name="arch" type="xml">
+            <tree string="Beneficiary Enrollment" create="false">
+                <field name="caregiver_name"/>
+                <field name="beneficiary_id"/>
+                <field name="ccw_id"/>
+                <field name="village_id"/>
+                <field name="ward_id"/>
+                <field name="council_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_beneficiary_enrollment_form" model="ir.ui.view">
+        <field name="name">beneficiary.enrollment.form</field>
+        <field name="model">beneficiary.enrollment</field>
+        <field name="arch" type="xml">
+            <form string="Beneficiary Enrollment">
+                <header>
+                    <button name="button_send" string="Send"
+                            states="draft"
+                            class="oe_highlight"
+                            type="object"/>
+
+                    <button name="button_in_progress" string="In progress"
+                            states="send"
+                            class="oe_highlight"
+                            type="object"/>
+
+                    <button name="button_enroll" string="Enroll"
+                            states="in_progress"
+                            class="oe_highlight"
+                            type="object"/>
+
+                    <button name="button_reject" string="Cancel" states="draft,send,in_progress"
+                            type="object"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,send,in_progress,enroll,cancel"
+                           statusbar_colors="{'KEY_IS_STATE':'VALUE_IS_COLOR'}"/>
+                </header>
+                <sheet>
+                    <!--   Household screening session starts -->
+                    <group string="Household Screening" attrs="{'invisible': [('step', '!=', 'screening')]}">
+                        <group>
+                            <field name="first_name"/>
+                            <field name="middle_name"/>
+                            <field name="last_name"/>
+                            <field name="interview_date"/>
+                        </group>
+                        <group>
+                            <field name="region_id"/>
+                            <field name="council_id"/>
+                            <field name="ward_id"/>
+                            <field name="village_id"/>
+                            <field name="ccw_id"/>
+                        </group>
+
+
+                    </group>
+
+                    <group attrs="{'invisible': [('step', '!=', 'screening')]}">
+                        <group string="How was the caregiver being Identified for screening?">
+                            <!--                        <group>-->
+                            <field name="caregiver_identifier"/>
+                        </group>
+
+                        <group string="What are the reasons for household vulnerability related to HIV/AIDS? (Mark all that apply)">
+                            <field name="reason_household_vulnerability" widget="many2many_tags" style="width: 100%%"
+                                   options="{'no_create': True, 'no_edit': True}"/>
+                        </group>
+
+                    </group>
+
+                    <group attrs="{'invisible': [('step', '!=', 'screening')]}">
+                        <group>
+
+                            <field name="sex"/>
+                            <field name="birth_date"/>
+
+                        </group>
+                        <group>
+                            <field name="national_id"/>
+
+                            <field name="mobile"/>
+
+                        </group>
+
+                    </group>
+                    <group attrs="{'invisible': [('step', '!=', 'screening')]}">
+                        <group>
+                            <field name="referral_number"/>
+                        </group>
+                        <group>
+                            <field name="consent_enrolled"/>
+                        </group>
+                    </group>
+                    <!--                    <group>-->
+                    <!--                        <div attrs="{'invisible': [('step', '!=', 'screening')]}">-->
+                    <!--                            <span class="o_form_label">-->
+                    <!--                                <strong>Upload registration form</strong>-->
+                    <!--                            </span>-->
+                    <!--                            <br/>-->
+
+                    <!--                            <field name="attachments" widget="many2many_binary"/>-->
+                    <!--                        </div>-->
+                    <!--                    </group>-->
+                    <!--    Household screening session End  -->
+
+                    <!-- Mvc Forms Starts-->
+                    <group attrs="{'invisible': [('step', 'in', ['screening', 'child'])]}">
+                        <div class="step-container">
+                            <div class="step-line"></div>
+                            <div class="step-buttons">
+                                <t t-set="step" t-value="step"/>
+                                <button type="object" name="action_show_mvc"
+                                        class="step-button"
+                                        t-attf-class="{{ record.step == 'mvc' and 'active-step' or '' }}">
+                                    <div class="circle">1</div>
+                                    <span>MVC Form</span>
+                                </button>
+                                <button type="object" name="action_show_fcaa"
+                                        class="step-button"
+                                        t-attf-class="{{ record.step == 'fcaa' and 'active-step' or '' }}">
+                                    <div class="circle">2</div>
+                                    <span>FCAA</span>
+                                </button>
+                                <button type="object" name="action_show_hrsaa"
+                                        class="step-button"
+                                        t-attf-class="{{ record.step == 'hrsaa' and 'active-step' or '' }}">
+                                    <div class="circle">3</div>
+                                    <span>HRSAA</span>
+                                </button>
+                                <button type="object" name="action_show_gbv"
+                                        class="step-button"
+                                        t-attf-class="{{ record.step == 'gbv' and 'active-step' or '' }}">
+                                    <div class="circle">4</div>
+                                    <span>GBV</span>
+                                </button>
+                            </div>
+                        </div>
+                    </group>
+
+                    <!-- MVC Fields -->
+                    <field name="step" invisible="True"/>
+                    <group attrs="{'invisible': [('step', '!=', 'mvc')]}">
+                        <group>
+                            <field name="first_name"/>
+                            <field name="middle_name"/>
+                        </group>
+                        <group>
+                            <field name="last_name"/>
+                            <field name="sex"/>
+                        </group>
+                        <group>
+                            <field name="year_of_birth"/>
+                            <field name="phone_number"/>
+
+                        </group>
+                        <group>
+                            <field name="type_mvc_household"/>
+                            <field name="employment_status"/>
+                        </group>
+                        <group>
+                            <field name="has_insurance"/>
+                            <field name="vulnerability"/>
+                            <field name="ctc_id" attrs="{'invisible': [('vulnerability', '!=', 'hiv')]}"/>
+                        </group>
+                        <group>
+                            <field name="children_count"/>
+                        </group>
+
+
+                    </group>
+
+                    <!-- FCAA Fields -->
+                    <div attrs="{'invisible': [('step', '!=', 'fcaa')]}">
+                        <group string="Caregiver Information">
+                            <group>
+                                <field name="marital_status"/>
+                                <field name="marital_status_other"
+                                       attrs="{'invisible': [('marital_status', '!=', 'other')]}"/>
+                                <field name="education_level"/>
+                            </group>
+                            <group>
+                                <field name="has_disability"/>
+                                <field name="disability_type" attrs="{'invisible': [('has_disability', '!=', 'yes')]}"/>
+                            </group>
+                        </group>
+                        <group string="Caregiver saving group information">
+                            <group>
+                                <field name="saving_groups"/>
+                                <field name="groups_name" attrs="{'invisible': [('saving_groups', '!=', 'yes')]}"/>
+                                <field name="lv_name" attrs="{'invisible': [('saving_groups', '!=', 'yes')]}"/>
+                            </group>
+                            <group>
+                                <field name="mobile_money_services" widget="many2many_tags"
+                                       options="{'no_create': True, 'no_edit': True}"/>
+                                <field name="have_bank"/>
+                            </group>
+                            <group>
+                                <field name="mobile_bank_services" attrs="{'invisible': [('have_bank', '!=', 'yes')]}"/>
+                            </group>
+                        </group>
+
+                        <group string="Household Asset">
+                            <group>
+                                <field name="household_shelter"/>
+                                <field name="dwelling_material"/>
+                                <field name="household_own_land"/>
+                            </group>
+                            <group>
+                                <field name="livestock_owner"/>
+                                <field name="ownership_livestock" widget="many2many_tags"
+                                       options="{'no_create': True, 'no_edit': True}"
+                                       attrs="{'invisible': [('livestock_owner', '!=', 'yes')]}"/>
+                                <field name="transport_owner"/>
+                                <field name="ownership_transport" widget="many2many_tags"
+                                       options="{'no_create': True, 'no_edit': True}"
+                                       attrs="{'invisible': [('transport_owner', '!=', 'yes')]}"/>
+                                <field name="home_facilities" widget="many2many_tags"
+                                       options="{'no_create': True, 'no_edit': True}"/>
+                            </group>
+                        </group>
+                        <group string="Financial Stability and Food Security">
+                            <group>
+                                <field name="children_clothes_condition"/>
+                                <field name="income_sources" widget="many2many_tags" style="width: 100%%"
+                                       options="{'no_create': True, 'no_edit': True}"/>
+                            </group>
+                            <group>
+                                <field name="adults_earned_income"/>
+                                <field name="amount_earned_income"
+                                       attrs="{'invisible': [('adults_earned_income', '=', 0)]}"/>
+                                <field name="amount_saved_income"/>
+                                <field name="school_needs_fulfillment"/>
+                            </group>
+                            <group>
+                                <field name="medical_needs_fulfillment"/>
+                                <field name="no_food_frequency"/>
+                            </group>
+                            <group>
+                                <field name="hungry_sleep_frequency"/>
+                                <field name="whole_day_no_food_frequency"/>
+                            </group>
+                        </group>
+                        <!--                        <group string="Financial Stability and Food Security">-->
+                        <!--                            <group>-->
+                        <!--                                <field name="beating_school"/>-->
+                        <!--                            </group>-->
+                        <!--                            <group>-->
+                        <!--                                <field name="beating_school"/>-->
+                        <!--                            </group>-->
+                        <!--                        </group>-->
+                        <!--                        <group>-->
+                        <!--                            <field name="tika_card_status" style="width: 100%; height: 100%"/>-->
+                        <!--                        </group>-->
+                        <group string="Others">
+                            <group>
+                                <field name="beating_home"/>
+                                <field name="beating_school"/>
+                            </group>
+                            <group>
+                                <field name="tika_card_status"/>
+                            </group>
+                        </group>
+                    </div>
+
+                    <!--HRSAA -->
+                    <div attrs="{'invisible': [('step', '!=', 'hrsaa')]}">
+                        <group colspan="4">
+
+                            <label for="hiv_tested" colspan="2"/>
+                            <field name="hiv_tested" nolabel="1" colspan="2"/>
+
+                            <label for="hiv_result" colspan="2" attrs="{'invisible': [('hiv_tested', '!=', 'yes')]}"/>
+                            <field name="hiv_result" nolabel="1" colspan="2"
+                                   attrs="{'invisible': [('hiv_tested', '!=', 'yes')]}"/>
+
+                        </group>
+                        <group attrs="{'invisible': [('hiv_result', '!=', 'negative')]}" colspan="4">
+                            <label for="last_time_cg_hiv_test" colspan="2"/>
+                            <field name="last_time_cg_hiv_test" nolabel="1" colspan="2"/>
+                        </group>
+                        <group string="Part B: HIV risks, 4.Tuberculosis (TB) Symptoms Assessment"
+                               attrs="{'invisible': [('hiv_tested', '!=', 'no')]}" colspan="4">
+
+                            <label for="cough_two_weeks" colspan="2"/>
+                            <field name="cough_two_weeks" nolabel="1" colspan="2"/>
+
+                            <label for="fever_two_weeks" colspan="2"/>
+                            <field name="fever_two_weeks" nolabel="1" colspan="2"/>
+
+                            <label for="night_sweat" colspan="2"/>
+                            <field name="night_sweat" nolabel="1" colspan="2"/>
+
+                            <label for="noticeable_weight" colspan="2"/>
+                            <field name="noticeable_weight" nolabel="1" colspan="2"/>
+
+                            <label for="blood_stained" colspan="2"/>
+                            <field name="blood_stained" nolabel="1" colspan="2"/>
+
+                            <label for="tuberculosis" colspan="2"/>
+                            <field name="tuberculosis" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="Part B: HIV risks, 4.Tuberculosis (TB) Symptoms Assessment"
+                               attrs="{'invisible': [('hiv_result', '!=', 'unknown')]}" colspan="4">
+
+
+                            <label for="cough_two_weeks" colspan="2"/>
+                            <field name="cough_two_weeks" nolabel="1" colspan="2"/>
+
+                            <label for="fever_two_weeks" colspan="2"/>
+                            <field name="fever_two_weeks" nolabel="1" colspan="2"/>
+
+                            <label for="night_sweat" colspan="2"/>
+                            <field name="night_sweat" nolabel="1" colspan="2"/>
+
+                            <label for="noticeable_weight" colspan="2"/>
+                            <field name="noticeable_weight" nolabel="1" colspan="2"/>
+
+                            <label for="blood_stained" colspan="2"/>
+                            <field name="blood_stained" nolabel="1" colspan="2"/>
+
+                            <label for="tuberculosis" colspan="2"/>
+                            <field name="tuberculosis" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="Part B: HIV risks, 4.Tuberculosis (TB) Symptoms Assessment"
+                               attrs="{'invisible': [('last_time_cg_hiv_test', '!=', 'moretwelve')]}" colspan="4">
+
+                            <label for="cough_two_weeks" colspan="2"/>
+                            <field name="cough_two_weeks" nolabel="1" colspan="2"/>
+
+                            <label for="fever_two_weeks" colspan="2"/>
+                            <field name="fever_two_weeks" nolabel="1" colspan="2"/>
+
+                            <label for="night_sweat" colspan="2"/>
+                            <field name="night_sweat" nolabel="1" colspan="2"/>
+
+                            <label for="noticeable_weight" colspan="2"/>
+                            <field name="noticeable_weight" nolabel="1" colspan="2"/>
+
+                            <label for="blood_stained" colspan="2"/>
+                            <field name="blood_stained" nolabel="1" colspan="2"/>
+
+                            <label for="tuberculosis" colspan="2"/>
+                            <field name="tuberculosis" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="5.Sexual Transmitted Infection (STI) Symptoms Assessment"
+                               attrs="{'invisible': [('hiv_tested', '!=', 'no')]}" colspan="4">
+
+                            <label for="abnormal_discharged" colspan="2"/>
+                            <field name="abnormal_discharged" nolabel="1" colspan="2"/>
+
+                            <label for="burning_urnating" colspan="2"/>
+                            <field name="burning_urnating" nolabel="1" colspan="2"/>
+
+                            <label for="ulcer_sore" colspan="2"/>
+                            <field name="ulcer_sore" nolabel="1" colspan="2"/>
+
+                            <label for="caregiver_sexual" colspan="2"/>
+                            <field name="caregiver_sexual" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="5.Sexual Transmitted Infection (STI) Symptoms Assessment"
+                               attrs="{'invisible': [('hiv_result', '!=', 'unknown')]}" colspan="4">
+
+                            <label for="abnormal_discharged" colspan="2"/>
+                            <field name="abnormal_discharged" nolabel="1" colspan="2"/>
+
+                            <label for="burning_urnating" colspan="2"/>
+                            <field name="burning_urnating" nolabel="1" colspan="2"/>
+
+                            <label for="ulcer_sore" colspan="2"/>
+                            <field name="ulcer_sore" nolabel="1" colspan="2"/>
+
+                            <label for="caregiver_sexual" colspan="2"/>
+                            <field name="caregiver_sexual" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="5.Sexual Transmitted Infection (STI) Symptoms Assessment"
+                               attrs="{'invisible': [('last_time_cg_hiv_test', '!=', 'moretwelve')]}" colspan="4">
+
+                            <label for="abnormal_discharged" colspan="2"/>
+                            <field name="abnormal_discharged" nolabel="1" colspan="2"/>
+
+                            <label for="burning_urnating" colspan="2"/>
+                            <field name="burning_urnating" nolabel="1" colspan="2"/>
+
+                            <label for="ulcer_sore" colspan="2"/>
+                            <field name="ulcer_sore" nolabel="1" colspan="2"/>
+
+                            <label for="caregiver_sexual" colspan="2"/>
+                            <field name="caregiver_sexual" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="7.General Health Assessment"
+                               attrs="{'invisible': [('hiv_tested', '!=', 'no')]}" colspan="4">
+
+                            <label for="swollen_glands" colspan="2"/>
+                            <field name="swollen_glands" nolabel="1" colspan="2"/>
+
+                            <label for="mouth_ulcers" colspan="2"/>
+                            <field name="mouth_ulcers" nolabel="1" colspan="2"/>
+
+                            <label for="recurrent_skin" colspan="2"/>
+                            <field name="recurrent_skin" nolabel="1" colspan="2"/>
+
+
+                        </group>
+
+                        <group string="7.General Health Assessment"
+                               attrs="{'invisible': [('hiv_result', '!=', 'unknown')]}" colspan="4">
+
+                            <label for="swollen_glands" colspan="2"/>
+                            <field name="swollen_glands" nolabel="1" colspan="2"/>
+
+                            <label for="mouth_ulcers" colspan="2"/>
+                            <field name="mouth_ulcers" nolabel="1" colspan="2"/>
+
+                            <label for="recurrent_skin" colspan="2"/>
+                            <field name="recurrent_skin" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="7.General Health Assessment"
+                               attrs="{'invisible': [('last_time_cg_hiv_test', '!=', 'moretwelve')]}" colspan="4">
+
+                            <label for="swollen_glands" colspan="2"/>
+                            <field name="swollen_glands" nolabel="1" colspan="2"/>
+
+                            <label for="mouth_ulcers" colspan="2"/>
+                            <field name="mouth_ulcers" nolabel="1" colspan="2"/>
+
+                            <label for="recurrent_skin" colspan="2"/>
+                            <field name="recurrent_skin" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="8.HIV Exposure Assessment"
+                               attrs="{'invisible': [('hiv_tested', '!=', 'no')]}" colspan="4">
+
+                            <label for="unprotected_sexual" colspan="2"/>
+                            <field name="unprotected_sexual" nolabel="1" colspan="2"/>
+
+                            <label for="sex_influence" colspan="2"/>
+                            <field name="sex_influence" nolabel="1" colspan="2"/>
+
+                            <label for="sex_multiple_partner" colspan="2"/>
+                            <field name="sex_multiple_partner" nolabel="1" colspan="2"/>
+
+                            <label for="current_abused" colspan="2"/>
+                            <field name="current_abused" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="8.HIV Exposure Assessment"
+                               attrs="{'invisible': [('hiv_result', '!=', 'unknown')]}" colspan="4">
+
+                            <label for="unprotected_sexual" colspan="2"/>
+                            <field name="unprotected_sexual" nolabel="1" colspan="2"/>
+
+                            <label for="sex_influence" colspan="2"/>
+                            <field name="sex_influence" nolabel="1" colspan="2"/>
+
+                            <label for="sex_multiple_partner" colspan="2"/>
+                            <field name="sex_multiple_partner" nolabel="1" colspan="2"/>
+
+                            <label for="current_abused" colspan="2"/>
+                            <field name="current_abused" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="8.HIV Exposure Assessment"
+                               attrs="{'invisible': [('last_time_cg_hiv_test', '!=', 'moretwelve')]}" colspan="4">
+
+                            <label for="unprotected_sexual" colspan="2"/>
+                            <field name="unprotected_sexual" nolabel="1" colspan="2"/>
+
+                            <label for="sex_influence" colspan="2"/>
+                            <field name="sex_influence" nolabel="1" colspan="2"/>
+
+                            <label for="sex_multiple_partner" colspan="2"/>
+                            <field name="sex_multiple_partner" nolabel="1" colspan="2"/>
+
+                            <label for="current_abused" colspan="2"/>
+                            <field name="current_abused" nolabel="1" colspan="2"/>
+
+                        </group>
+
+
+                        <group string="Part C: ART Status, Linkage and ART initiation"
+                               attrs="{'invisible': [('hiv_result', '!=', 'positive')]}" colspan="4">
+
+                            <label for="caregiver_enrollment_ctc" colspan="2"/>
+                            <field name="caregiver_enrollment_ctc" nolabel="1" colspan="2"/>
+
+                        </group>
+                        <group
+                                attrs="{'invisible': [('caregiver_enrollment_ctc', '!=', 'yes')]}" colspan="4">
+
+                            <label for="caregiver_ctc_id" colspan="2"/>
+                            <field name="caregiver_ctc_id" nolabel="1" colspan="2"/>
+
+                            <label for="ctc_facility_name_cg" colspan="2"/>
+                            <field name="ctc_facility_name_cg" nolabel="1" colspan="2"/>
+
+                            <label for="art_started" colspan="2"/>
+                            <field name="art_started" nolabel="1" colspan="2"/>
+
+                        </group>
+
+                        <group string="ART adherence and disclosure"
+                               attrs="{'invisible': [('art_started', '!=', 'yes')]}" colspan="4">
+
+                            <label for="cg_adherent_art" colspan="2"/>
+                            <field name="cg_adherent_art" nolabel="1" colspan="2"/>
+
+                            <label for="cg_attended_ctc_appointments" colspan="2"/>
+                            <field name="cg_attended_ctc_appointments" nolabel="1" colspan="2"/>
+
+                            <label for="cg_have_enough_pills" colspan="2"/>
+                            <field name="cg_have_enough_pills" nolabel="1" colspan="2"/>
+
+                        </group>
+                        <group
+                                attrs="{'invisible': [('caregiver_enrollment_ctc', '!=', 'yes')]}" colspan="4">
+
+                            <label for="cg_attending_plhiv" colspan="2"/>
+                            <field name="cg_attending_plhiv" nolabel="1" colspan="2"/>
+
+                            <label for="cg_know_hiv_status" colspan="2"/>
+                            <field name="cg_know_hiv_status" nolabel="1" colspan="2"/>
+
+                            <label for="if_cg_know_hiv_status" colspan="2"
+                                   attrs="{'invisible': [('cg_know_hiv_status', '!=', 'yes')]}"/>
+                            <field name="if_cg_know_hiv_status" nolabel="1" colspan="2"
+                                   attrs="{'invisible': [('cg_know_hiv_status', '!=', 'yes')]}"/>
+
+                        </group>
+                        <group string="Laboratory monitoring of treatment response"
+                               attrs="{'invisible': [('caregiver_enrollment_ctc', '!=', 'yes')]}" colspan="4">
+
+
+                            <label for="has_cg_been_tested_last_six_month" colspan="2"/>
+                            <field name="has_cg_been_tested_last_six_month" nolabel="1" colspan="2"/>
+
+
+                            <label for="has_cg_been_tested_last_twelve_month" colspan="2"/>
+                            <field name="has_cg_been_tested_last_twelve_month" nolabel="1" colspan="2"/>
+
+                        </group>
+                    </div>
+
+                    <!-- GBV -->
+                    <group attrs="{'invisible': [('step', '!=', 'gbv')]}" colspan="4">
+                        <field name="physical_violence"/>
+                        <field name="emotional_violence"/>
+                        <field name="sexual_violence"/>
+                        <field name="exploitation_violence"/>
+                        <field name="feel_unsafe_at_home"/>
+                        <field name="afraid_of_harm"/>
+                        <field name="thought_of_self_harm"/>
+                    </group>
+
+                    <div attrs="{'invisible': [('step', '!=', 'child')]}">
+                        <h4>Children Registration Details</h4>
+                        <notebook>
+                            <page string="Child Details">
+                                <field name="children_reg_line_ids">
+                                    <!--  Tree form -->
+                                    <tree>
+                                        <field name="first_name"/>
+                                        <field name="middle_name"/>
+                                        <field name="last_name"/>
+                                        <field name="sex"/>
+                                        <field name="date_birth"/>
+                                        <field name="beneficiary_type"/>
+                                        <field name="ctc_id"/>
+                                        <field name="hei_id"/>
+                                    </tree>
+                                    <!--Form view -->
+                                    <form string="Child Registration">
+                                        <sheet>
+
+                                            <field name="step" invisible="1"/>
+
+                                            <group>
+                                                <div class="step-container">
+                                                    <div class="step-line"></div>
+                                                    <div class="step-buttons">
+                                                        <t t-set="step" t-value="step"/>
+                                                        <button type="object" name="action_show_mvc"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'mvc' and 'active-step' or '' }}">
+                                                            <div class="circle">1</div>
+                                                            <span>MVC Form</span>
+                                                        </button>
+                                                        <button type="object" name="action_show_fcaa"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'fcaa' and 'active-step' or '' }}">
+                                                            <div class="circle">2</div>
+                                                            <span>FCAA</span>
+                                                        </button>
+                                                        <button type="object" name="action_show_hiv"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'hiv' and 'active-step' or '' }}">
+                                                            <div class="circle">3</div>
+                                                            <span>HIV Risk Assessment</span>
+                                                        </button>
+                                                        <button type="object" name="action_show_vac"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'vac' and 'active-step' or '' }}">
+                                                            <div class="circle">4</div>
+                                                            <span>VAC Screening</span>
+                                                        </button>
+
+                                                        <button type="object" name="action_show_hpk"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'hpk' and 'active-step' or '' }}">
+                                                            <div class="circle">4</div>
+                                                            <span>HIV Prevention Knowledge</span>
+                                                        </button>
+
+                                                    </div>
+                                                </div>
+                                            </group>
+
+                                            <group attrs="{'invisible': [('step', '!=', 'mvc')]}">
+                                                <group>
+                                                    <field name="first_name"/>
+                                                    <field name="middle_name"/>
+                                                    <field name="last_name"/>
+                                                </group>
+                                                <group>
+                                                    <field name="sex"/>
+                                                    <field name="date_birth"/>
+                                                    <field name="birth_certificate"/>
+                                                </group>
+                                                <group>
+                                                    <field name="mvc_vulnerability" widget="many2many_tags"
+                                                           options="{'no_create': True, 'no_edit': True}"/>
+                                                    <field name="beneficiary_type"/>
+                                                    <field name="hei_id"
+                                                           attrs="{'invisible': [('beneficiary_type', '!=', 'hei')]}"/>
+                                                    <field name="ctc_id"
+                                                           attrs="{'invisible': [('beneficiary_type', '!=', 'ctc')]}"/>
+                                                    <field name="primary_caregiver"/>
+                                                </group>
+                                                <group>
+                                                    <field name="child_school"/>
+                                                    <field name="level_school"
+                                                           attrs="{'invisible': [('child_school', '!=', 'yes')]}"/>
+                                                    <field name="standard_form"
+                                                           attrs="{'invisible': [('child_school', '!=', 'yes')]}"/>
+
+                                                    <field name="case_opened"/>
+                                                </group>
+                                            </group>
+
+                                            <div attrs="{'invisible': [('step', '!=', 'fcaa')]}">
+                                                <group string="Individual Information">
+                                                    <group>
+                                                        <field name="birth_registration_certificate"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="certificate_number"
+                                                               attrs="{'invisible': [('birth_registration_certificate', '!=', 'yes')]}"/>
+                                                    </group>
+                                                </group>
+                                                <group string="School enrolment status">
+                                                    <group>
+                                                        <field name="enrolled_school"/>
+                                                        <field name="grade_standard_form_previous"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="school_name"
+                                                               attrs="{'invisible': [('enrolled_school', '!=', 'yes')]}"/>
+                                                        <field name="grade_standard_form"
+                                                               attrs="{'invisible': [('enrolled_school', '!=', 'yes')]}"/>
+                                                        <field name="drop_school_reason"
+                                                               attrs="{'invisible': [('enrolled_school', '!=', 'no')]}"
+                                                               options="{'no_create': True, 'no_edit': True}"/>
+                                                        <field name="children_type"/>
+                                                    </group>
+                                                </group>
+                                                <group string="Health" colspan="4">
+                                                    <label for="last_two_weeks_health" colspan="2"/>
+                                                    <field name="last_two_weeks_health" nolabel="1" colspan="2"/>
+
+                                                </group>
+                                                <group>
+                                                    <group>
+                                                        <field name="child_risk_abuse" widget="many2many_tags"
+                                                               options="{'no_create': True, 'no_edit': True}"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="child_experience_abuse"
+                                                               options="{'no_create': True, 'no_edit': True}"/>
+                                                    </group>
+                                                </group>
+
+                                            </div>
+
+                                            <div attrs="{'invisible': [('step', '!=', 'hiv')]}">
+                                                <div attrs="{'invisible': [('beneficiary_type', '!=', 'hei')]}">
+                                                    <group colspan="4">
+
+                                                        <label for="hiv_exposed" colspan="2"/>
+                                                        <field name="hiv_exposed" nolabel="1" colspan="2"/>
+
+                                                        <label for="hei_card_number" colspan="2"/>
+                                                        <field name="hei_card_number" nolabel="1" colspan="2"/>
+
+                                                        <label for="facility_name" colspan="2"/>
+                                                        <field name="facility_name" nolabel="1" colspan="2"/>
+
+                                                        <label for="tested_for_hiv" colspan="2"/>
+                                                        <field name="tested_for_hiv" nolabel="1" colspan="2"/>
+
+
+                                                        <label for="last_test_time" colspan="2"
+                                                               attrs="{'invisible': [('tested_for_hiv', '!=', 'yes')]}"/>
+                                                        <field name="last_test_time" nolabel="1" colspan="2"
+                                                               attrs="{'invisible': [('tested_for_hiv', '!=', 'yes')]}"/>
+
+                                                        <label for="test_result" colspan="2"
+                                                               attrs="{'invisible': [('tested_for_hiv', '!=', 'yes')]}"/>
+                                                        <field name="test_result" nolabel="1" colspan="2"
+                                                               attrs="{'invisible': [('tested_for_hiv', '!=', 'yes')]}"/>
+
+                                                        <label for="still_breastfeeding" colspan="2"
+                                                               attrs="{'invisible': [('tested_for_hiv', '!=', 'no')]}"/>
+                                                        <field name="still_breastfeeding" nolabel="1" colspan="2"
+                                                               attrs="{'invisible': [('tested_for_hiv', '!=', 'no')]}"/>
+
+
+                                                    </group>
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+                                                    <group attrs="{'invisible': [('child_adolescent_been_enrolled', '!=', 'yes')]}">
+                                                        <label for="ctc_card_number" colspan="2"/>
+                                                        <field name="ctc_card_number" nolabel="1" colspan="2"/>
+
+                                                        <label for="ctc_facility_name_attending" colspan="2"/>
+                                                        <field name="ctc_facility_name_attending" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="has_child_adolescent_start_art" colspan="2"/>
+                                                        <field name="has_child_adolescent_start_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                    </group>
+                                                    <group string="ART adherence and disclosure"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="enough_pills" colspan="2"/>
+                                                        <field name="enough_pills" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="adherent_art" colspan="2"/>
+                                                        <field name="adherent_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attended_ctc" colspan="2"/>
+                                                        <field name="attended_ctc" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attending_support_group" colspan="2"/>
+                                                        <field name="attending_support_group" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group string="Laboratory monitoring of treatment response"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="vl_tested_12months" colspan="2"/>
+                                                        <field name="vl_tested_12months" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group attrs="{'invisible': ['!', '|',
+                                                                        ('test_result', '=', 'negative'),
+                                                                        ('test_result', '=', 'unknown')
+                                                                    ]}">
+                                                        <label for="still_breastfeeding" colspan="2"/>
+                                                        <field name="still_breastfeeding" nolabel="1"
+                                                               colspan="2"/>
+
+                                                    </group>
+                                                </div>
+
+                                                <div attrs="{'invisible': [('beneficiary_type', '!=', 'ctc')]}">
+                                                    <group colspan="4">
+
+                                                        <label for="child_adolescent_test" colspan="2"/>
+                                                        <field name="child_adolescent_test" nolabel="1" colspan="2"/>
+
+                                                        <label for="child_adolescent_test_result" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test', '!=', 'yes')]}"/>
+                                                        <field name="child_adolescent_test_result" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test', '!=', 'yes')]}"/>
+
+                                                    </group>
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+                                                    <group attrs="{'invisible': [('child_adolescent_been_enrolled', '!=', 'yes')]}">
+                                                        <label for="ctc_card_number" colspan="2"/>
+                                                        <field name="ctc_card_number" nolabel="1" colspan="2"/>
+
+                                                        <label for="ctc_facility_name_attending" colspan="2"/>
+                                                        <field name="ctc_facility_name_attending" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="has_child_adolescent_start_art" colspan="2"/>
+                                                        <field name="has_child_adolescent_start_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                    </group>
+                                                    <group string="ART adherence and disclosure"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="enough_pills" colspan="2"/>
+                                                        <field name="enough_pills" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="adherent_art" colspan="2"/>
+                                                        <field name="adherent_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attended_ctc" colspan="2"/>
+                                                        <field name="attended_ctc" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attending_support_group" colspan="2"/>
+                                                        <field name="attending_support_group" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group string="Laboratory monitoring of treatment response"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="vl_tested_12months" colspan="2"/>
+                                                        <field name="vl_tested_12months" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group attrs="{'invisible': ['!', '|',
+                                                                        ('child_adolescent_test_result', '=', 'negative'),
+                                                                        ('child_adolescent_test_result', '=', 'unknown')
+                                                                    ]}">
+                                                        <label for="still_breastfeeding" colspan="2"/>
+                                                        <field name="still_breastfeeding" nolabel="1"
+                                                               colspan="2"/>
+
+                                                    </group>
+
+
+                                                    <group col="2" colspan="4"
+                                                           attrs="{'invisible': [('child_adolescent_test', '!=', 'no')]}">
+
+                                                        <label for="q9_chronically_ill_member" colspan="2"/>
+                                                        <field name="q9_chronically_ill_member" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q10_prescribed_arv" colspan="2"/>
+                                                        <field name="q10_prescribed_arv" nolabel="1" colspan="2"/>
+
+                                                        <label for="q11_parents_deceased" colspan="2"/>
+                                                        <field name="q11_parents_deceased" nolabel="1" colspan="2"/>
+
+                                                        <label for="q12_parents_hiv_positive" colspan="2"/>
+                                                        <field name="q12_parents_hiv_positive" nolabel="1" colspan="2"/>
+
+                                                        <label for="q13_malnourished" colspan="2"/>
+                                                        <field name="q13_malnourished" nolabel="1" colspan="2"/>
+
+                                                        <label for="q14_admitted_hospital" colspan="2"/>
+                                                        <field name="q14_admitted_hospital" nolabel="1" colspan="2"/>
+
+                                                        <label for="q15_skin_problems" colspan="2"/>
+                                                        <field name="q15_skin_problems" nolabel="1" colspan="2"/>
+
+                                                        <label for="q16_poor_health_last_3_months" colspan="2"/>
+                                                        <field name="q16_poor_health_last_3_months" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q17_cough_one_month" colspan="2"/>
+                                                        <field name="q17_cough_one_month" nolabel="1" colspan="2"/>
+
+                                                        <label for="q18_abuse" colspan="2"/>
+                                                        <field name="q18_abuse" nolabel="1" colspan="2"/>
+
+                                                    </group>
+
+
+                                                </div>
+
+                                                <div attrs="{'invisible': [('beneficiary_type', '!=', 'heisibling')]}">
+                                                    <group colspan="4">
+
+                                                        <label for="child_adolescent_test" colspan="2"/>
+                                                        <field name="child_adolescent_test" nolabel="1" colspan="2"/>
+
+                                                        <label for="child_adolescent_test_result" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test', '!=', 'yes')]}"/>
+                                                        <field name="child_adolescent_test_result" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test', '!=', 'yes')]}"/>
+
+                                                    </group>
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+                                                    <group attrs="{'invisible': [('child_adolescent_been_enrolled', '!=', 'yes')]}">
+                                                        <label for="ctc_card_number" colspan="2"/>
+                                                        <field name="ctc_card_number" nolabel="1" colspan="2"/>
+
+                                                        <label for="ctc_facility_name_attending" colspan="2"/>
+                                                        <field name="ctc_facility_name_attending" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="has_child_adolescent_start_art" colspan="2"/>
+                                                        <field name="has_child_adolescent_start_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                    </group>
+                                                    <group string="ART adherence and disclosure"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="enough_pills" colspan="2"/>
+                                                        <field name="enough_pills" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="adherent_art" colspan="2"/>
+                                                        <field name="adherent_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attended_ctc" colspan="2"/>
+                                                        <field name="attended_ctc" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attending_support_group" colspan="2"/>
+                                                        <field name="attending_support_group" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group string="Laboratory monitoring of treatment response"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="vl_tested_12months" colspan="2"/>
+                                                        <field name="vl_tested_12months" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group attrs="{'invisible': [('child_adolescent_test_result', '!=', 'unknown')]}">
+                                                        <label for="q9_chronically_ill_member" colspan="2"/>
+                                                        <field name="q9_chronically_ill_member" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q10_prescribed_arv" colspan="2"/>
+                                                        <field name="q10_prescribed_arv" nolabel="1" colspan="2"/>
+
+                                                        <label for="q11_parents_deceased" colspan="2"/>
+                                                        <field name="q11_parents_deceased" nolabel="1" colspan="2"/>
+
+                                                        <label for="q12_parents_hiv_positive" colspan="2"/>
+                                                        <field name="q12_parents_hiv_positive" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q13_malnourished" colspan="2"/>
+                                                        <field name="q13_malnourished" nolabel="1" colspan="2"/>
+
+                                                        <label for="q14_admitted_hospital" colspan="2"/>
+                                                        <field name="q14_admitted_hospital" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q15_skin_problems" colspan="2"/>
+                                                        <field name="q15_skin_problems" nolabel="1" colspan="2"/>
+
+                                                        <label for="q16_poor_health_last_3_months" colspan="2"/>
+                                                        <field name="q16_poor_health_last_3_months" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q17_cough_one_month" colspan="2"/>
+                                                        <field name="q17_cough_one_month" nolabel="1" colspan="2"/>
+
+                                                        <label for="q18_abuse" colspan="2"/>
+                                                        <field name="q18_abuse" nolabel="1" colspan="2"/>
+
+                                                    </group>
+
+
+                                                    <group col="2" colspan="4"
+                                                           attrs="{'invisible': [('child_adolescent_test', '!=', 'no')]}">
+
+                                                        <label for="q9_chronically_ill_member" colspan="2"/>
+                                                        <field name="q9_chronically_ill_member" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q10_prescribed_arv" colspan="2"/>
+                                                        <field name="q10_prescribed_arv" nolabel="1" colspan="2"/>
+
+                                                        <label for="q11_parents_deceased" colspan="2"/>
+                                                        <field name="q11_parents_deceased" nolabel="1" colspan="2"/>
+
+                                                        <label for="q12_parents_hiv_positive" colspan="2"/>
+                                                        <field name="q12_parents_hiv_positive" nolabel="1" colspan="2"/>
+
+                                                        <label for="q13_malnourished" colspan="2"/>
+                                                        <field name="q13_malnourished" nolabel="1" colspan="2"/>
+
+                                                        <label for="q14_admitted_hospital" colspan="2"/>
+                                                        <field name="q14_admitted_hospital" nolabel="1" colspan="2"/>
+
+                                                        <label for="q15_skin_problems" colspan="2"/>
+                                                        <field name="q15_skin_problems" nolabel="1" colspan="2"/>
+
+                                                        <label for="q16_poor_health_last_3_months" colspan="2"/>
+                                                        <field name="q16_poor_health_last_3_months" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q17_cough_one_month" colspan="2"/>
+                                                        <field name="q17_cough_one_month" nolabel="1" colspan="2"/>
+
+                                                        <label for="q18_abuse" colspan="2"/>
+                                                        <field name="q18_abuse" nolabel="1" colspan="2"/>
+
+                                                    </group>
+
+
+                                                </div>
+
+                                                <div attrs="{'invisible': [('beneficiary_type', '!=', 'ctcsibling')]}">
+                                                    <group colspan="4">
+
+                                                        <label for="child_adolescent_test" colspan="2"/>
+                                                        <field name="child_adolescent_test" nolabel="1" colspan="2"/>
+
+                                                        <label for="child_adolescent_test_result" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test', '!=', 'yes')]}"/>
+                                                        <field name="child_adolescent_test_result" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test', '!=', 'yes')]}"/>
+
+                                                    </group>
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+                                                    <group attrs="{'invisible': [('child_adolescent_been_enrolled', '!=', 'yes')]}">
+                                                        <label for="ctc_card_number" colspan="2"/>
+                                                        <field name="ctc_card_number" nolabel="1" colspan="2"/>
+
+                                                        <label for="ctc_facility_name_attending" colspan="2"/>
+                                                        <field name="ctc_facility_name_attending" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="has_child_adolescent_start_art" colspan="2"/>
+                                                        <field name="has_child_adolescent_start_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                    </group>
+                                                    <group string="ART adherence and disclosure"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="enough_pills" colspan="2"/>
+                                                        <field name="enough_pills" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="adherent_art" colspan="2"/>
+                                                        <field name="adherent_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attended_ctc" colspan="2"/>
+                                                        <field name="attended_ctc" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attending_support_group" colspan="2"/>
+                                                        <field name="attending_support_group" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group string="Laboratory monitoring of treatment response"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="vl_tested_12months" colspan="2"/>
+                                                        <field name="vl_tested_12months" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group attrs="{'invisible': [('child_adolescent_test_result', '!=', 'unknown')]}">
+                                                        <label for="q9_chronically_ill_member" colspan="2"/>
+                                                        <field name="q9_chronically_ill_member" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q10_prescribed_arv" colspan="2"/>
+                                                        <field name="q10_prescribed_arv" nolabel="1" colspan="2"/>
+
+                                                        <label for="q11_parents_deceased" colspan="2"/>
+                                                        <field name="q11_parents_deceased" nolabel="1" colspan="2"/>
+
+                                                        <label for="q12_parents_hiv_positive" colspan="2"/>
+                                                        <field name="q12_parents_hiv_positive" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q13_malnourished" colspan="2"/>
+                                                        <field name="q13_malnourished" nolabel="1" colspan="2"/>
+
+                                                        <label for="q14_admitted_hospital" colspan="2"/>
+                                                        <field name="q14_admitted_hospital" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q15_skin_problems" colspan="2"/>
+                                                        <field name="q15_skin_problems" nolabel="1" colspan="2"/>
+
+                                                        <label for="q16_poor_health_last_3_months" colspan="2"/>
+                                                        <field name="q16_poor_health_last_3_months" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q17_cough_one_month" colspan="2"/>
+                                                        <field name="q17_cough_one_month" nolabel="1" colspan="2"/>
+
+                                                        <label for="q18_abuse" colspan="2"/>
+                                                        <field name="q18_abuse" nolabel="1" colspan="2"/>
+
+                                                    </group>
+
+
+                                                    <group col="2" colspan="4"
+                                                           attrs="{'invisible': [('child_adolescent_test', '!=', 'no')]}">
+
+                                                        <label for="q9_chronically_ill_member" colspan="2"/>
+                                                        <field name="q9_chronically_ill_member" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q10_prescribed_arv" colspan="2"/>
+                                                        <field name="q10_prescribed_arv" nolabel="1" colspan="2"/>
+
+                                                        <label for="q11_parents_deceased" colspan="2"/>
+                                                        <field name="q11_parents_deceased" nolabel="1" colspan="2"/>
+
+                                                        <label for="q12_parents_hiv_positive" colspan="2"/>
+                                                        <field name="q12_parents_hiv_positive" nolabel="1" colspan="2"/>
+
+                                                        <label for="q13_malnourished" colspan="2"/>
+                                                        <field name="q13_malnourished" nolabel="1" colspan="2"/>
+
+                                                        <label for="q14_admitted_hospital" colspan="2"/>
+                                                        <field name="q14_admitted_hospital" nolabel="1" colspan="2"/>
+
+                                                        <label for="q15_skin_problems" colspan="2"/>
+                                                        <field name="q15_skin_problems" nolabel="1" colspan="2"/>
+
+                                                        <label for="q16_poor_health_last_3_months" colspan="2"/>
+                                                        <field name="q16_poor_health_last_3_months" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q17_cough_one_month" colspan="2"/>
+                                                        <field name="q17_cough_one_month" nolabel="1" colspan="2"/>
+
+                                                        <label for="q18_abuse" colspan="2"/>
+                                                        <field name="q18_abuse" nolabel="1" colspan="2"/>
+
+                                                    </group>
+
+
+                                                </div>
+
+                                                <div attrs="{'invisible': [('beneficiary_type', '!=', 'other')]}">
+                                                    <group colspan="4">
+
+                                                        <label for="child_adolescent_test" colspan="2"/>
+                                                        <field name="child_adolescent_test" nolabel="1" colspan="2"/>
+
+                                                        <label for="child_adolescent_test_result" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test', '!=', 'yes')]}"/>
+                                                        <field name="child_adolescent_test_result" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test', '!=', 'yes')]}"/>
+
+                                                    </group>
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+
+
+                                                    <group colspan="4"
+                                                           string="Part C:ART Status , Linkage and ART initiation"
+                                                           attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}">
+                                                        <label for="child_adolescent_been_enrolled" colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+                                                        <field name="child_adolescent_been_enrolled" nolabel="1"
+                                                               colspan="2"
+                                                               attrs="{'invisible': [('child_adolescent_test_result', '!=', 'positive')]}"/>
+
+                                                    </group>
+                                                    <group attrs="{'invisible': [('child_adolescent_been_enrolled', '!=', 'yes')]}">
+                                                        <label for="ctc_card_number" colspan="2"/>
+                                                        <field name="ctc_card_number" nolabel="1" colspan="2"/>
+
+                                                        <label for="ctc_facility_name_attending" colspan="2"/>
+                                                        <field name="ctc_facility_name_attending" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="has_child_adolescent_start_art" colspan="2"/>
+                                                        <field name="has_child_adolescent_start_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                    </group>
+                                                    <group string="ART adherence and disclosure"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="enough_pills" colspan="2"/>
+                                                        <field name="enough_pills" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="adherent_art" colspan="2"/>
+                                                        <field name="adherent_art" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attended_ctc" colspan="2"/>
+                                                        <field name="attended_ctc" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="attending_support_group" colspan="2"/>
+                                                        <field name="attending_support_group" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group string="Laboratory monitoring of treatment response"
+                                                           attrs="{'invisible': [('has_child_adolescent_start_art', '!=', 'yes')]}">
+
+                                                        <label for="vl_tested_12months" colspan="2"/>
+                                                        <field name="vl_tested_12months" nolabel="1"
+                                                               colspan="2"/>
+
+
+                                                    </group>
+                                                    <group attrs="{'invisible': [('child_adolescent_test_result', '!=', 'unknown')]}">
+                                                        <label for="q9_chronically_ill_member" colspan="2"/>
+                                                        <field name="q9_chronically_ill_member" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q10_prescribed_arv" colspan="2"/>
+                                                        <field name="q10_prescribed_arv" nolabel="1" colspan="2"/>
+
+                                                        <label for="q11_parents_deceased" colspan="2"/>
+                                                        <field name="q11_parents_deceased" nolabel="1" colspan="2"/>
+
+                                                        <label for="q12_parents_hiv_positive" colspan="2"/>
+                                                        <field name="q12_parents_hiv_positive" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q13_malnourished" colspan="2"/>
+                                                        <field name="q13_malnourished" nolabel="1" colspan="2"/>
+
+                                                        <label for="q14_admitted_hospital" colspan="2"/>
+                                                        <field name="q14_admitted_hospital" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q15_skin_problems" colspan="2"/>
+                                                        <field name="q15_skin_problems" nolabel="1" colspan="2"/>
+
+                                                        <label for="q16_poor_health_last_3_months" colspan="2"/>
+                                                        <field name="q16_poor_health_last_3_months" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q17_cough_one_month" colspan="2"/>
+                                                        <field name="q17_cough_one_month" nolabel="1" colspan="2"/>
+
+                                                        <label for="q18_abuse" colspan="2"/>
+                                                        <field name="q18_abuse" nolabel="1" colspan="2"/>
+
+                                                    </group>
+
+
+                                                    <group col="2" colspan="4"
+                                                           attrs="{'invisible': [('child_adolescent_test', '!=', 'no')]}">
+
+                                                        <label for="q9_chronically_ill_member" colspan="2"/>
+                                                        <field name="q9_chronically_ill_member" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q10_prescribed_arv" colspan="2"/>
+                                                        <field name="q10_prescribed_arv" nolabel="1" colspan="2"/>
+
+                                                        <label for="q11_parents_deceased" colspan="2"/>
+                                                        <field name="q11_parents_deceased" nolabel="1" colspan="2"/>
+
+                                                        <label for="q12_parents_hiv_positive" colspan="2"/>
+                                                        <field name="q12_parents_hiv_positive" nolabel="1" colspan="2"/>
+
+                                                        <label for="q13_malnourished" colspan="2"/>
+                                                        <field name="q13_malnourished" nolabel="1" colspan="2"/>
+
+                                                        <label for="q14_admitted_hospital" colspan="2"/>
+                                                        <field name="q14_admitted_hospital" nolabel="1" colspan="2"/>
+
+                                                        <label for="q15_skin_problems" colspan="2"/>
+                                                        <field name="q15_skin_problems" nolabel="1" colspan="2"/>
+
+                                                        <label for="q16_poor_health_last_3_months" colspan="2"/>
+                                                        <field name="q16_poor_health_last_3_months" nolabel="1"
+                                                               colspan="2"/>
+
+                                                        <label for="q17_cough_one_month" colspan="2"/>
+                                                        <field name="q17_cough_one_month" nolabel="1" colspan="2"/>
+
+                                                        <label for="q18_abuse" colspan="2"/>
+                                                        <field name="q18_abuse" nolabel="1" colspan="2"/>
+
+                                                    </group>
+
+
+                                                </div>
+
+                                            </div>
+
+                                            <group attrs="{'invisible': [('step', '!=', 'vac')]}">
+                                                <group>
+                                                    <field name="physical_violence"/>
+                                                    <field name="emotional_violence"/>
+                                                    <field name="sexual_violence"/>
+                                                    <field name="exploitation_violence"/>
+                                                </group>
+                                                <group>
+                                                    <field name="feels_unsafe_at_home"/>
+                                                    <field name="fear_of_harm"/>
+                                                    <field name="suicidal_thoughts"/>
+                                                </group>
+                                            </group>
+
+                                            <div attrs="{'invisible': [('step', '!=', 'hpk')]}">
+
+                                                <group col="2" colspan="4" string="Person information">
+                                                    <label for="q1_heard_aids" colspan="2"/>
+                                                    <field name="q1_heard_aids" nolabel="1" colspan="2"/>
+                                                </group>
+
+                                                <group col="2" colspan="4"
+                                                       string="PART B/C: HIV Transimission and Prevention">
+
+                                                    <label for="q2_coughing_sneezing" colspan="2"/>
+                                                    <field name="q2_coughing_sneezing" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q3_sharing_sharp_objects" colspan="2"/>
+                                                    <field name="q3_sharing_sharp_objects" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q4_anal_sex" colspan="2"/>
+                                                    <field name="q4_anal_sex" nolabel="1" colspan="2"/>
+
+                                                    <label for="q5_sharing_glass" colspan="2"/>
+                                                    <field name="q5_sharing_glass" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q6_pregnant_women_babies" colspan="2"/>
+                                                    <field name="q6_pregnant_women_babies" nolabel="1" colspan="2"/>
+
+                                                    <label for="q7_symptoms_appear_fast" colspan="2"/>
+                                                    <field name="q7_symptoms_appear_fast" nolabel="1" colspan="2"/>
+
+                                                    <label for="q8_deep_kissing" colspan="2"/>
+                                                    <field name="q8_deep_kissing" nolabel="1" colspan="2"/>
+
+                                                    <label for="q9_sex_during_period" colspan="2"/>
+                                                    <field name="q9_sex_during_period" nolabel="1" colspan="2"/>
+
+                                                    <label for="q10_antibiotics_prevent_hiv" colspan="2"/>
+                                                    <field name="q10_antibiotics_prevent_hiv" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q11_hot_tub_swimming_pool" colspan="2"/>
+                                                    <field name="q11_hot_tub_swimming_pool" nolabel="1" colspan="2"/>
+
+                                                    <label for="q12_multiple_partners_risk" colspan="2"/>
+                                                    <field name="q12_multiple_partners_risk" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q13_early_test_accuracy" colspan="2"/>
+                                                    <field name="q13_early_test_accuracy" nolabel="1" colspan="2"/>
+
+                                                    <label for="q14_hiv_vaccine" colspan="2"/>
+                                                    <field name="q14_hiv_vaccine" nolabel="1" colspan="2"/>
+
+                                                    <label for="q15_female_condom" colspan="2"/>
+                                                    <field name="q15_female_condom" nolabel="1" colspan="2"/>
+
+                                                    <label for="q16_washing_after_sex" colspan="2"/>
+                                                    <field name="q16_washing_after_sex" nolabel="1" colspan="2"/>
+
+                                                    <label for="q17_male_circumcision" colspan="2"/>
+                                                    <field name="q17_male_circumcision" nolabel="1" colspan="2"/>
+
+                                                    <label for="q18_arv_reduces_transmission" colspan="2"/>
+                                                    <field name="q18_arv_reduces_transmission" nolabel="1" colspan="2"/>
+
+                                                </group>
+
+                                                <group col="2" colspan="4"
+                                                       string="PART C/D: Knowledge of place for prevention support">
+
+                                                    <label for="q19_know_testing_place" colspan="2"/>
+                                                    <field name="q19_know_testing_place" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q20_testing_place_desc" colspan="2"/>
+                                                    <field name="q20_testing_place_desc" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q21_know_pmtct_place" colspan="2"/>
+                                                    <field name="q21_know_pmtct_place" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q22_pmtct_place_desc" colspan="2"/>
+                                                    <field name="q22_pmtct_place_desc" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q23_know_circumcision_place" colspan="2"/>
+                                                    <field name="q23_know_circumcision_place" nolabel="1" colspan="2"/>
+
+
+                                                    <label for="q24_circumcision_place_desc" colspan="2"/>
+                                                    <field name="q24_circumcision_place_desc" nolabel="1" colspan="2"/>
+
+                                                    <label for="q25_know_art_services_place" colspan="2"/>
+                                                    <field name="q25_know_art_services_place" nolabel="1" colspan="2"/>
+
+                                                    <label for="q26_art_services_place_desc" colspan="2"/>
+                                                    <field name="q26_art_services_place_desc" nolabel="1" colspan="2"/>
+
+                                                    <label for="q27_know_condom_place" colspan="2"/>
+                                                    <field name="q27_know_condom_place" nolabel="1" colspan="2"/>
+
+                                                    <label for="q28_condom_place_desc" colspan="2"/>
+                                                    <field name="q28_condom_place_desc" nolabel="1" colspan="2"/>
+
+
+                                                </group>
+
+                                            </div>
+
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </div>
+
+
+                    <!-- Mvc Forms End -->
+
+                    <!--                    <div class="oe_button_box" name="button_box"-->
+                    <!--                         style="text-align: left; margin-top: 80px;">-->
+
+                    <!--                        <button name="action_show_mvc" string="Back to MVC"-->
+                    <!--                                state="mvc"-->
+                    <!--                                class="oe_highlight"-->
+                    <!--                                type="object"/>-->
+
+
+                    <!--                    </div>-->
+
+
+                    <div class="oe_button_box" name="button_box"
+                         style="text-align: right; margin-top: 80px;">
+
+                        <button name="action_show_fcaa" string="Next to FCAA"
+                                step="mvc"
+                                class="oe_highlight"
+                                style="margin-right: 10px; width: 200px;"
+                                type="object"
+                                attrs="{'invisible': ['|', ('step', 'in', ['child', 'screening']), ('step', '!=', 'mvc')]}"
+                        />
+
+                        <button name="action_show_hrsaa" string="Next to HRSAA"
+                                step="fcaa"
+                                class="oe_highlight"
+                                style="margin-right: 10px; width: 200px;"
+                                type="object"
+                                attrs="{'invisible': ['|', ('step', 'in', ['child', 'screening']), ('step', '!=', 'fcaa')]}"
+
+                        />
+
+                        <button name="action_show_gbv" string="Next to GBV"
+                                step="hrsaa"
+                                class="oe_highlight"
+                                style="margin-right: 10px; width: 200px;"
+                                type="object"
+                                attrs="{'invisible': ['|', ('step', 'in', ['child', 'screening']), ('step', '!=', 'hrsaa')]}"
+                        />
+
+
+                        <button name="button_screening" string="Back"
+                                type="object"
+                                state="in_progress"
+                                class="btn btn-secondary"
+                                style="margin-right: 10px; width: 100px;"
+                                attrs="{'invisible': [('step', 'in', ['child', 'screening'])]}"
+                        />
+                        <button name="button_back_mvc" string="Back"
+                                type="object"
+                                state="in_progress"
+                                class="btn btn-secondary"
+                                style="margin-right: 10px; width: 100px;"
+                                attrs="{'invisible': [('step', '!=', 'child')]}"
+                        />
+                        <button name="button_next_child" string="Next"
+                                type="object"
+                                class="btn btn-primary"
+                                style="width: 100px;"
+                                attrs="{'invisible': [('step', 'in',['child', 'screening'])]}"
+                        />
+
+
+                        <button name="button_next" string="Next"
+                                type="object"
+                                class="btn btn-primary"
+                                attrs="{'invisible': ['|', ('step', '!=', 'screening'), ('consent_enrolled', '!=', 'yes')]}"/>
+                        <!--                                style="width: 100px;" attrs="{'invisible': [('step', '!=', 'screening')]}"/>-->
+
+                        <!--                        attrs="{'invisible': [('consent_enrolled', '!=', 'no')]}"-->
+                    </div>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_beneficiary_enrollment" model="ir.actions.act_window">
+        <field name="name">Beneficiary Enrollment</field>
+        <field name="res_model">beneficiary.enrollment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dms_services_list" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">dms.service</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="dms_services_form" model="ir.ui.view">
+        <field name="name">dms.services.form</field>
+        <field name="model">dms.service</field>
+        <field name="arch" type="xml">
+
+            <form string="Services Form">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="program_id"/>
+                        <field name="group_id"/>
+                        <field name="indicator_id"/>
+                        <field name="form_type_id"/>
+                        <field name="delivery_mechanism_id"/>
+                        <field name="service_beneficiary"/>
+                        <field name="age"/>
+                        <field name="sex"/>
+                        <field name="hiv_status"/>
+                        <field name="service_eligibility"/>
+                        <field name="domain"/>
+                        <field name="user_category"/>
+
+
+                    </group>
+
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="dms_services_tree_view" model="ir.ui.view">
+        <field name="name">dms.services.tree.view</field>
+        <field name="model">dms.service</field>
+        <field name="arch" type="xml">
+            <tree string="Services">
+                <field name="name"/>
+                <field name="program_id"/>
+                <field name="group_id"/>
+                <field name="indicator_id"/>
+                <field name="form_type_id"/>
+                <field name="delivery_mechanism_id"/>
+                <field name="service_beneficiary"/>
+                <field name="age"/>
+                <field name="sex"/>
+                <field name="hiv_status"/>
+                <field name="service_eligibility"/>
+                <field name="domain"/>
+                <field name="user_category"/>
+
+
+            </tree>
+        </field>
+    </record>
+
+</odoo>

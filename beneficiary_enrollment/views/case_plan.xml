@@ -1,0 +1,73 @@
+<odoo>
+
+    <record id="view_case_plan_tree" model="ir.ui.view">
+        <field name="name">case.plan.tree</field>
+        <field name="model">case.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Case Plans">
+                <field name="beneficiary_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_case_plan_form" model="ir.ui.view">
+        <field name="name">case.plan.form</field>
+        <field name="model">case.plan</field>
+        <field name="arch" type="xml">
+            <form string="Case Plan">
+                <sheet>
+                    <group>
+                        <field name="state" readonly="1"/>
+                        <field name="beneficiary_id"/>
+                    </group>
+
+                    <div>
+                        <footer>
+                            <button name="submit_case" type="object" string="Submit" states="draft"
+                                    class="btn-primary"/>
+                            <button string="Reset to Draft" type="object" name="set_to_draft" states="submitted"/>
+                        </footer>
+                    </div>
+                    <notebook>
+                        <page string="Case Plan Details">
+                            <field name="case_plan_line_ids">
+                                <tree>
+                                    <field name="planned_service_date"/>
+                                    <field name="attachments" widget="many2many_binary"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="planned_service_date"/>
+                                            <field name="attachments" widget="many2many_binary"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_case_plan" model="ir.actions.act_window">
+        <field name="name">Case Plans</field>
+        <field name="res_model">case.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

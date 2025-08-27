@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    house holding Section Starts -->
+    <record id="view_house_holding_vulnerability_tree" model="ir.ui.view">
+        <field name="name">house.holding.vulnerability.tree</field>
+        <field name="model">house.holding.vulnerability</field>
+        <field name="arch" type="xml">
+            <tree string="House Holding Vulnerability">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_house_holding_vulnerability_form" model="ir.ui.view">
+        <field name="name">house.holding.vulnerability.form</field>
+        <field name="model">house.holding.vulnerability</field>
+        <field name="arch" type="xml">
+            <form string="House Holding Vulnerability">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_house_holding_vulnerability" model="ir.actions.act_window">
+        <field name="name">House holding vulnerability</field>
+        <field name="res_model">house.holding.vulnerability</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    house holding Section Starts -->
+
+
+    <!--    Primary Caregiver Section Starts -->
+    <record id="view_primary_caregiver_vulnerability_tree" model="ir.ui.view">
+        <field name="name">primary.caregiver.vulnerability.tree</field>
+        <field name="model">primary.caregiver.vulnerability</field>
+        <field name="arch" type="xml">
+            <tree string="Primary Caregiver Vulnerability">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_primary_caregiver_vulnerability_form" model="ir.ui.view">
+        <field name="name">primary.caregiver.vulnerability.form</field>
+        <field name="model">primary.caregiver.vulnerability</field>
+        <field name="arch" type="xml">
+            <form string="Primary Vulnerability">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_primary_caregiver_vulnerability" model="ir.actions.act_window">
+        <field name="name">Primary Caregiver vulnerability</field>
+        <field name="res_model">primary.caregiver.vulnerability</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    Primary Caregiver Section Starts -->
+
+    <!--    Mobile services configuration starts -->
+
+    <!-- Action for the menu -->
+    <record id="action_mobile_services" model="ir.actions.act_window">
+        <field name="name">Mobile Services</field>
+        <field name="res_model">mobile.services</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define your Mobile Money Services here.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Tree View -->
+    <record id="view_mobile_services_tree" model="ir.ui.view">
+        <field name="name">mobile.services.tree</field>
+        <field name="model">mobile.services</field>
+        <field name="arch" type="xml">
+            <tree string="Mobile Services">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_mobile_services_form" model="ir.ui.view">
+        <field name="name">mobile.services.form</field>
+        <field name="model">mobile.services</field>
+        <field name="arch" type="xml">
+            <form string="Mobile Service">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    Mobile services configuration End -->
+
+    <!--    Live stock view config start -->
+
+    <!-- Action -->
+    <record id="action_livestock_type" model="ir.actions.act_window">
+        <field name="name">Livestock Types</field>
+        <field name="res_model">livestock.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create and manage livestock types.
+            </p>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_livestock_type_tree" model="ir.ui.view">
+        <field name="name">livestock.type.tree</field>
+        <field name="model">livestock.type</field>
+        <field name="arch" type="xml">
+            <tree string="Livestock Types">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_livestock_type_form" model="ir.ui.view">
+        <field name="name">livestock.type.form</field>
+        <field name="model">livestock.type</field>
+        <field name="arch" type="xml">
+            <form string="Livestock Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Live stock view config End -->
+
+
+    <!--    Transport type config start-->
+
+    <!-- Action -->
+    <record id="action_transport_type" model="ir.actions.act_window">
+        <field name="name">Transport Types</field>
+        <field name="res_model">transport.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define and manage types of transport used.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Tree View -->
+    <record id="view_transport_type_tree" model="ir.ui.view">
+        <field name="name">transport.type.tree</field>
+        <field name="model">transport.type</field>
+        <field name="arch" type="xml">
+            <tree string="Transport Types">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_transport_type_form" model="ir.ui.view">
+        <field name="name">transport.type.form</field>
+        <field name="model">transport.type</field>
+        <field name="arch" type="xml">
+            <form string="Transport Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    Transport type config End-->
+
+<!--    Home facilities config start -->
+        <!-- Action -->
+    <record id="action_home_utilities" model="ir.actions.act_window">
+        <field name="name">Home Utilities</field>
+        <field name="res_model">home.utilities</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define and manage available home utilities.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Tree View -->
+    <record id="view_home_utilities_tree" model="ir.ui.view">
+        <field name="name">home.utilities.tree</field>
+        <field name="model">home.utilities</field>
+        <field name="arch" type="xml">
+            <tree string="Home Utilities">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_home_utilities_form" model="ir.ui.view">
+        <field name="name">home.utilities.form</field>
+        <field name="model">home.utilities</field>
+        <field name="arch" type="xml">
+            <form string="Home Utility">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    Home facilities config End -->
+
+<!--    Household source of income start-->
+      <!-- Tree View -->
+  <record id="view_household_income_source_tree" model="ir.ui.view">
+    <field name="name">household.income.source.tree</field>
+    <field name="model">household.income.source</field>
+    <field name="arch" type="xml">
+      <tree string="Household Income Sources">
+        <field name="name"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- Form View -->
+  <record id="view_household_income_source_form" model="ir.ui.view">
+    <field name="name">household.income.source.form</field>
+    <field name="model">household.income.source</field>
+    <field name="arch" type="xml">
+      <form string="Household Income Source">
+        <sheet>
+          <group>
+            <field name="name"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Action -->
+  <record id="action_household_income_source" model="ir.actions.act_window">
+    <field name="name">Income Sources</field>
+    <field name="res_model">household.income.source</field>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Create a new income source.</p>
+    </field>
+  </record>
+<!--    Household source of income end-->
+
+<!--    drop school reason view start-->
+
+        <record id="view_schooldrop_reason_tree" model="ir.ui.view">
+        <field name="name">schooldrop.reason.tree</field>
+        <field name="model">schooldrop.reason</field>
+        <field name="arch" type="xml">
+            <tree string="Dropout School Reasons">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_schooldrop_reason_form" model="ir.ui.view">
+        <field name="name">schooldrop.reason.form</field>
+        <field name="model">schooldrop.reason</field>
+        <field name="arch" type="xml">
+            <form string="Dropout School Reason">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_schooldrop_reason" model="ir.actions.act_window">
+        <field name="name">Dropout School Reasons</field>
+        <field name="res_model">schooldrop.reason</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create the reasons for school dropout here.
+            </p>
+        </field>
+    </record>
+
+
+<!--    drop school reason view end-->
+
+<!--    risk abouse type start-->
+
+     <!-- Tree View -->
+    <record id="view_risk_abuse_tree" model="ir.ui.view">
+        <field name="name">risk.abuse.tree</field>
+        <field name="model">risk.abuse</field>
+        <field name="arch" type="xml">
+            <tree string="Risk Abuses">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_risk_abuse_form" model="ir.ui.view">
+        <field name="name">risk.abuse.form</field>
+        <field name="model">risk.abuse</field>
+        <field name="arch" type="xml">
+            <form string="Risk Abuse">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_risk_abuse" model="ir.actions.act_window">
+        <field name="name">Risk Abuses</field>
+        <field name="res_model">risk.abuse</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create and manage risk abuse types here.
+            </p>
+        </field>
+    </record>
+
+
+<!--    risk abouse type end-->
+
+<!--    MVC Vulnerability -->
+
+        <!-- Tree View -->
+    <record id="view_mvc_vulnerability_tree" model="ir.ui.view">
+        <field name="name">mvc.vulnerability.tree</field>
+        <field name="model">mvc.vulnerability</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_mvc_vulnerability_form" model="ir.ui.view">
+        <field name="name">mvc.vulnerability.form</field>
+        <field name="model">mvc.vulnerability</field>
+        <field name="arch" type="xml">
+            <form string="Mvc Vulnerability">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_mvc_vulnerability" model="ir.actions.act_window">
+        <field name="name">Mvc Vulnerability</field>
+        <field name="res_model">mvc.vulnerability</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first vulnerability entry.
+            </p>
+        </field>
+    </record>
+
+
+</odoo>

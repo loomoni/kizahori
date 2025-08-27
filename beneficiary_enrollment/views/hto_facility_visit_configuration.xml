@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root Menu -->
+    <menuitem id="menu_root_configuration"
+              parent="beneficiary_enrollment.menu_facility_visit_root"
+              name="Configuration"
+              sequence="10"/>
+
+    <!-- Configuration Referrals -->
+    <record id="view_tree_configuration_referrals" model="ir.ui.view">
+        <field name="name">configuration.referrals.tree</field>
+        <field name="model">configuration.referrals</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="referral_type"/>
+                <field name="reason_required"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_configuration_referrals" model="ir.ui.view">
+        <field name="name">configuration.referrals.form</field>
+        <field name="model">configuration.referrals</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="referral_type"/>
+                        <field name="reason_required"/>
+                    </group>
+
+                    <notebook>
+                       <page string="Reason" attrs="{'invisible': [('reason_required', '!=', True)]}">
+                            <field name="referral_reason_lies_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuration_referrals" model="ir.actions.act_window">
+        <field name="name">Configuration Referrals</field>
+        <field name="res_model">configuration.referrals</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuration_referrals"
+              name="Referrals"
+              parent="menu_root_configuration"
+              action="action_configuration_referrals"/>
+
+    <!-- Configuration ART -->
+    <record id="view_tree_configuration_art" model="ir.ui.view">
+        <field name="name">configuration.art.tree</field>
+        <field name="model">configuration.art</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="ctc_required"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_configuration_art" model="ir.ui.view">
+        <field name="name">configuration.art.form</field>
+        <field name="model">configuration.art</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="ctc_required"/>
+                    </group>
+
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuration_art" model="ir.actions.act_window">
+        <field name="name">Configuration ART</field>
+        <field name="res_model">configuration.art</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuration_art"
+              name="ART"
+              parent="menu_root_configuration"
+              action="action_configuration_art"/>
+
+    <!-- Configuration HVL Sample -->
+    <record id="view_tree_configuration_hvl_sample" model="ir.ui.view">
+        <field name="name">configuration.hvl.sample.tree</field>
+        <field name="model">configuration.hvl.sample</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="reason"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_configuration_hvl_sample" model="ir.ui.view">
+        <field name="name">configuration.hvl.sample.form</field>
+        <field name="model">configuration.hvl.sample</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="reason"/>
+                    </group>
+
+                     <notebook>
+                       <page string="Reason" attrs="{'invisible': [('reason', '!=', True)]}">
+                            <field name="hvl_sample_reason_lies_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuration_hvl_sample" model="ir.actions.act_window">
+        <field name="name">HVL Sample</field>
+        <field name="res_model">configuration.hvl.sample</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuration_hvl_sample"
+              name="HVL Sample"
+              parent="menu_root_configuration"
+              action="action_configuration_hvl_sample"/>
+
+    <!-- Configuration PMTCT HEI -->
+    <record id="view_tree_configuration_pmtct_hei" model="ir.ui.view">
+        <field name="name">configuration.pmtct.hei.tree</field>
+        <field name="model">configuration.pmtct.hei</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="ctc_required"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_configuration_pmtct_hei" model="ir.ui.view">
+        <field name="name">configuration.pmtct.hei.form</field>
+        <field name="model">configuration.pmtct.hei</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="ctc_required"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuration_pmtct_hei" model="ir.actions.act_window">
+        <field name="name">PMTCT-HEI</field>
+        <field name="res_model">configuration.pmtct.hei</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuration_pmtct_hei"
+              name="PMTCT HEI"
+              parent="menu_root_configuration"
+              action="action_configuration_pmtct_hei"/>
+
+    <!-- Configuration Item -->
+    <record id="view_tree_configuration_item" model="ir.ui.view">
+        <field name="name">configuration.item.tree</field>
+        <field name="model">configuration.item</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_form_configuration_item" model="ir.ui.view">
+        <field name="name">configuration.item.form</field>
+        <field name="model">configuration.item</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuration_item" model="ir.actions.act_window">
+        <field name="name">Configuration Item</field>
+        <field name="res_model">configuration.item</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_configuration_item"
+              name="Items"
+              parent="menu_root_configuration"
+              action="action_configuration_item"/>
+
+</odoo>

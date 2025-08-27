@@ -1,0 +1,78 @@
+<odoo>
+    <!-- Tree View for Parent -->
+    <record id="view_ecd_profile_tree" model="ir.ui.view">
+        <field name="name">ecd.profile.tree</field>
+        <field name="model">ecd.profile</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="region_id"/>
+                <field name="council_id"/>
+                <field name="ward_id"/>
+                <field name="cso_name"/>
+                <field name="ccw_name"/>
+                <field name="reporting_month"/>
+                <field name="reporting_year"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for Parent -->
+    <record id="view_ecd_profile_form" model="ir.ui.view">
+        <field name="name">ecd.profile.form</field>
+        <field name="model">ecd.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group string="General Information">
+                        <group>
+                            <field name="region_id"/>
+                            <field name="council_id"/>
+                            <field name="ward_id"/>
+                        </group>
+                        <group>
+                            <field name="cso_name"/>
+                            <field name="ccw_name"/>
+                            <field name="phone_number"/>
+                        </group>
+                        <group>
+                            <field name="reporting_month"/>
+                            <field name="reporting_year"/>
+                        </group>
+
+                    </group>
+
+                    <notebook>
+                        <page string="OVC Lines">
+                            <field name="line_ids">
+                                <tree>
+
+                                    <field name="ovc_name"/>
+                                    <field name="ovc_bid"/>
+                                    <field name="assessed_dev_milestones"/>
+                                    <field name="developmental_delay"/>
+                                    <field name="challenge_observed"/>
+                                    <field name="referral_issued"/>
+                                    <field name="referral_outcome"/>
+                                    <field name="comment"/>
+                                    <field name="special_need_requirement"/>
+                                    <field name="estimated_cost"/>
+                                    <field name="amount_raised"/>
+                                    <field name="fundraising_comment"/>
+                                    <field name="profile_id" readonly="True"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ecd_profile" model="ir.actions.act_window">
+        <field name="name">ECD Profiles</field>
+        <field name="res_model">ecd.profile</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

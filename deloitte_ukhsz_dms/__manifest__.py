@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Data Management System',
+    'version': '15.0.1.0.0',
+    'category': 'Kizazi Hodari project',
+    'summary': """
+       Being Kizazi Hodari project
+    """,
+    'description': """Export files uploading""",
+    'author': 'Deloitte',
+    'company': 'Deloitte',
+    'maintainer': 'Deloitte',
+    #'website': 'https://kizazihodari.co.tz/',
+    'depends': ['board','mail','base'],
+    'data': [
+        "security/tool_users.xml",
+        "security/ir.model.access.csv",
+        "views/services.xml",
+        "views/service_domain.xml",
+        "views/ussd_main_menu.xml",
+        "views/reported_services.xml",
+        "views/access_db.xml",
+        "views/file_upload.xml",
+        "views/target.xml",
+
+        # "views/clinical_profile.xml",
+        'views/dms_reported_services_views.xml',
+        "wizards/import_access_db.xml",
+        "wizards/import_txcurr_upload.xml",
+        "wizards/import_upload_file.xml",
+        "wizards/excel_import_wizard.xml",
+       "views/server_action.xml",
+        "views/financial_year.xml",
+        "views/clinical_data.xml",
+        "views/dashboard.xml",
+        "views/main_menu.xml",
+        "data/cron.xml",
+    ],
+    'installable': True,
+    'auto_install': False,
+    'application': True,
+    'license': 'AGPL-3',
+}

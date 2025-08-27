@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Enrollment menu item -->
+
+    <menuitem id="menu_offer_register_root"
+              name="Offers"
+              sequence="50"
+              groups="beneficiary_enrollment.hio_mande_id,beneficiary_enrollment.zonal_mel_manager_and_case_offer,beneficiary_enrollment.mel_director_and_senior_mel,beneficiary_enrollment.health_informatics_coordinator,beneficiary_enrollment.data_clerk_group,beneficiary_enrollment.case_management_manager,beneficiary_enrollment.hiv_integration_manager"
+    />
+
+
+    <menuitem id="menu_clhiv_register_profile"
+              name="Offer Register"
+              parent="menu_offer_register_root"
+              action="action_offer_register"
+              sequence="1"
+    />
+
+    <!--    <menuitem id="menu_hei_register_profile"-->
+    <!--              name="HEI Register"-->
+    <!--              parent="menu_offer_register_root"-->
+    <!--              action="action_hei_profile"-->
+    <!--              sequence="2"-->
+    <!--    />-->
+
+    <!--    <menuitem id="menu_PWLHIV_register_profile"-->
+    <!--              name="PWLHIV Register"-->
+    <!--              parent="menu_offer_register_root"-->
+    <!--              action="action_pwlhiv_profile"-->
+    <!--              sequence="3"-->
+    <!--    />-->
+
+
+    <menuitem name="Beneficiaries"
+              id="enrollment_registration_menu"
+              sequence="52"
+              groups="beneficiary_enrollment.zonal_mel_manager_and_case_offer,beneficiary_enrollment.mel_director_and_senior_mel,beneficiary_enrollment.health_informatics_coordinator,beneficiary_enrollment.data_clerk_group,beneficiary_enrollment.case_management_manager,beneficiary_enrollment.hiv_integration_manager"
+    />
+
+    <menuitem id="registration_menu_id"
+              name="Registration"
+              action="action_beneficiary_enrollment"
+              parent="enrollment_registration_menu"
+              sequence="1"/>
+
+
+    <menuitem id="assessment_menu_id"
+              name="Assessment"
+              action="action_assessment"
+              parent="enrollment_registration_menu"
+              sequence="2"/>
+
+    <menuitem id="household_menu_child"
+              name="Households"
+              parent="enrollment_registration_menu"
+              action="action_households"
+              sequence="3"/>
+
+    <menuitem id="beneficiary_menu_id_sub"
+              name="Beneficiary Profile"
+              parent="enrollment_registration_menu"
+              action="action_beneficiary_profile"
+              sequence="4"/>
+
+
+    <menuitem id="configuration_menu_id"
+              name="Configuration"
+              parent="enrollment_registration_menu"
+              sequence="5"
+              groups="beneficiary_enrollment.health_informatics_coordinator"
+
+    />
+
+    <menuitem id="menu_case_root"
+              name="Cases"
+              sequence="55"
+              groups="beneficiary_enrollment.zonal_mel_manager_and_case_offer,beneficiary_enrollment.mel_director_and_senior_mel,beneficiary_enrollment.health_informatics_coordinator,beneficiary_enrollment.data_clerk_group,beneficiary_enrollment.case_management_manager,beneficiary_enrollment.hiv_integration_manager"
+
+    />
+
+    <!--    <menuitem id="menu_case_plan_action"-->
+    <!--              name="Case Plan"-->
+    <!--              parent="menu_case_root"-->
+    <!--              sequence="1"-->
+    <!--              action="action_case_plan"/>-->
+
+    <!--        <menuitem id="menu_child_service_plan_root" name="Child Service Plan"/>-->
+    <!--    <menuitem id="menu_child_service_plan" name="Plans" parent="menu_child_service_plan_root"/>-->
+    <!--    -->
+
+    <menuitem id="menu_action_child_service_plan" name="Case Plan"
+              parent="menu_case_root"
+              action="action_child_service_plan"
+              sequence="1"/>
+
+    <menuitem id="case_closure_menu_id"
+              name="Case Closure"
+              parent="menu_case_root"
+              action="action_case_closure"
+              sequence="2"/>
+
+    <menuitem action="action_configuration_country"
+              id="country_menu_id"
+              name="Country &amp; Zone"
+              parent="configuration_menu_id"
+              sequence="1"/>
+
+    <menuitem action="action_configuration_region"
+              id="region_council_menu_id"
+              name="Region &amp; Council"
+              parent="configuration_menu_id"
+              sequence="2"/>
+
+    <menuitem action="action_configuration_ward"
+              id="ward_village_menu_id"
+              name="Ward &amp; Village/Street"
+              parent="configuration_menu_id"
+              sequence="3"/>
+
+    <menuitem action="action_house_holding_vulnerability"
+              id="house_holding_vulnerability_menu_id"
+              name="House Holding Vulnerability"
+              parent="configuration_menu_id"
+              sequence="3"/>
+
+    <menuitem action="action_primary_caregiver_vulnerability"
+              id="primary_caregiver_vulnerability_menu_id"
+              name="Primary Vulnerability"
+              parent="configuration_menu_id"
+              sequence="4"/>
+
+    <menuitem id="menu_mobile_services"
+              name="Mobile Services"
+              parent="configuration_menu_id"
+              action="action_mobile_services"
+              sequence="5"/>
+
+    <menuitem id="menu_livestock_type"
+              name="Livestock Types"
+              parent="configuration_menu_id"
+              action="action_livestock_type"
+              sequence="6"/>
+
+
+    <menuitem id="menu_transport_type"
+              name="Transport Types"
+              parent="configuration_menu_id"
+              action="action_transport_type"
+              sequence="7"/>
+
+    <menuitem id="menu_home_utilities"
+              name="Home Utilities"
+              parent="configuration_menu_id"
+              action="action_home_utilities"
+              sequence="8"/>
+
+
+    <menuitem id="menu_household_income_source"
+              name="Income Sources"
+              parent="configuration_menu_id"
+              action="action_household_income_source"
+              sequence="9"/>
+
+    <menuitem id="menu_schooldrop_reason"
+              name="Dropout School Reasons"
+              parent="configuration_menu_id"
+              action="action_schooldrop_reason"
+              sequence="10"/>
+
+    <menuitem id="menu_risk_abuse"
+              name="Risk Abuses"
+              parent="configuration_menu_id"
+              action="action_risk_abuse"
+              sequence="11"/>
+
+
+    <menuitem id="menu_mvc_vulnerability"
+              name="MVC Vulnerabilities"
+              parent="configuration_menu_id"
+              sequence="12"
+              action="action_mvc_vulnerability"/>
+
+
+    <menuitem id="menu_facility_visit_root"
+              name="Reporting tools"
+              groups="beneficiary_enrollment.zonal_mel_manager_and_case_offer,beneficiary_enrollment.mel_director_and_senior_mel,beneficiary_enrollment.health_informatics_coordinator,beneficiary_enrollment.data_clerk_group,beneficiary_enrollment.case_management_manager,beneficiary_enrollment.hiv_integration_manager"
+              sequence="57"/>
+
+
+    <menuitem id="menu_ecd_profile"
+              parent="menu_facility_visit_root"
+              name="ECD Reporting"
+              action="action_ecd_profile"
+              sequence="1"
+    />
+
+
+    <menuitem id="menu_hto_facility_visit"
+              name="HTO Facility Visit"
+              parent="menu_facility_visit_root"
+              action="action_hto_facility_visit"
+              sequence="2"
+    />
+
+    <menuitem id="menu_pwlhiv_facility_visit"
+              name="PWLHIV Facility Visit"
+              parent="menu_facility_visit_root"
+              action="action_hei_profile"
+              sequence="3"
+    />
+
+    <menuitem id="menu_main_reports"
+              name="Reports"
+              sequence="170"
+              groups="beneficiary_enrollment.zonal_mel_manager_and_case_offer,beneficiary_enrollment.mel_director_and_senior_mel,beneficiary_enrollment.health_informatics_coordinator,beneficiary_enrollment.data_clerk_group,beneficiary_enrollment.case_management_manager,beneficiary_enrollment.hiv_integration_manager"
+    />
+
+    <!--    <menuitem id="menu_configuration_referral"-->
+    <!--              name="Configuration"-->
+    <!--              parent="menu_configuration_facility_visit"-->
+    <!--              action="action_hei_profile"-->
+    <!--              sequence="1"-->
+    <!--    />-->
+
+
+</odoo>
+

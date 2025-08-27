@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dms_service_domain_list" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">dms.service.domain</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="dms_service_domain_form" model="ir.ui.view">
+        <field name="name">dms.service.domain.form</field>
+        <field name="model">dms.service.domain</field>
+        <field name="arch" type="xml">
+
+            <form string="Service Form">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="state"/>
+                         <field name="ussd_menu_id"/>
+                        <field name="parent_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Services">
+                            <field name="service_subdomain_ids">
+                                <tree string="Services" editable="bottom" edit="false">
+                                    <field name="name"/>
+                                    <field name="state"/>
+                                    <field name="service_code"/>
+                                    <field name="service_beneficiary"/>
+                                    <field name="age"/>
+                                    <field name="sex"/>
+                                    <field name="hiv_status"/>
+                                    <field name="is_eligible"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="dms_service_domain_tree_view" model="ir.ui.view">
+        <field name="name">service.domain.tree.view</field>
+        <field name="model">dms.service.domain</field>
+        <field name="arch" type="xml">
+            <tree string="Services domains">
+                <field name="name"/>
+                <field name="state"/>
+                 <field name="ussd_menu_id"/>
+                <field name="parent_id"/>
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

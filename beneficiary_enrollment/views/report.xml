@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="kizazi_hodar_report_wizard">
+        <field name="name">Kizazi Hodari Report</field>
+        <field name="model">kizazi.hodari.report.wizard</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Kizazi Report">
+
+                <group>
+                    <group>
+                        <field name="report_type"/>
+                        <field name="offer_type"  attrs="{'invisible': [('report_type', '!=', 'eligibleforoffer')]}"/>
+                        <field name="region_id"/>
+                    </group>
+                    <group>
+                        <field name="council_id"
+                               options="{'no_create_edit': True, 'no_create': True, 'no_open': True}"/>
+                        <field name="ward_id"
+                               options="{'no_create_edit': True, 'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="get_report" string="Get Report" type="object" class="oe_highlight"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_kizazi_hodari_report_wizard_excel">
+        <field name="name">view.kizazi.hodari.report.excel</field>
+        <field name="model">kizazi.hodari.report.excel</field>
+        <field name="arch" type="xml">
+            <form string="Download Your Report Here">
+                <field name="name" invisible="1"/>
+                <field name="file_download" widget="download_link" filename="name"/>
+            </form>
+        </field>
+    </record>
+
+
+    <act_window id="action_kizazi_hodari_print_report"
+                name="Reports"
+                res_model="kizazi.hodari.report.wizard"
+                view_mode="form"
+                target="new"/>
+
+    <menuitem id="report_menu_id"
+              action="action_kizazi_hodari_print_report"
+              groups="beneficiary_enrollment.zonal_mel_manager_and_case_offer,beneficiary_enrollment.mel_director_and_senior_mel,beneficiary_enrollment.health_informatics_coordinator,beneficiary_enrollment.data_clerk_group,beneficiary_enrollment.case_management_manager,beneficiary_enrollment.hiv_integration_manager"
+              sequence="182"/>
+
+
+</odoo>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_beneficiary_tree" model="ir.ui.view">
+        <field name="name">beneficiary.enrollment.tree</field>
+        <field name="model">beneficiary.enrollment</field>
+        <field name="arch" type="xml">
+            <tree string="Beneficiary">
+                <field name="caregiver_name"/>
+                <field name="beneficiary_id"/>
+                <field name="council_id"/>
+                <field name="ward_id"/>
+                <field name="village_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_beneficiary_form" model="ir.ui.view">
+        <field name="name">beneficiary.enrollment.form</field>
+        <field name="model">beneficiary.enrollment</field>
+        <field name="arch" type="xml">
+            <form string="Beneficiary Enrollment">
+                <sheet>
+                    <!--   Household screening session starts -->
+                    <group>
+                        <group>
+                            <field name="first_name"/>
+                            <field name="region_id"/>
+                            <field name="council_id"/>
+                            <field name="ward_id"/>
+                            <field name="village_id"/>
+                        </group>
+                        <group>
+                            <field name="middle_name"/>
+                            <field name="last_name"/>
+                            <field name="ccw_id" placeholder="ccw id to search"/>
+                            <field name="interview_date"/>
+                        </group>
+                    </group>
+
+
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_beneficiary" model="ir.actions.act_window">
+        <field name="name">Beneficiary Enrollment</field>
+        <field name="res_model">beneficiary.enrollment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,88 @@
+<odoo>
+
+        <!-- TREE (LIST) VIEW -->
+    <record id="view_child_service_plan_tree" model="ir.ui.view">
+        <field name="name">child.service.plan.tree</field>
+        <field name="model">child.service.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Child Service Plans">
+                <field name="child_name"/>
+                <field name="date_of_birth"/>
+                <field name="gender"/>
+                <field name="planner_name"/>
+                <field name="family_member_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_child_service_plan_form" model="ir.ui.view">
+        <field name="name">child.service.plan.form</field>
+        <field name="model">child.service.plan</field>
+        <field name="arch" type="xml">
+            <form string="Child Service Plan">
+                <group>
+                    <group>
+                        <field name="child_id_number"/>
+                        <field name="child_name"/>
+                        <field name="date_of_birth"/>
+                        <field name="gender"/>
+
+<!--                        <field name="child_signature" widget="signature"/>-->
+                    </group>
+                    <group>
+                        <field name="planner_name"/>
+                        <field name="planner_title"/>
+<!--                        <field name="planner_signature" widget="signature"/>-->
+                    </group>
+                    <group>
+                        <field name="family_member_name"/>
+<!--                        <field name="family_signature" widget="signature"/>-->
+                    </group>
+                </group>
+                <group>
+                    <field name="household_strengths"/>
+                    <field name="household_challenges"/>
+                    <field name="main_service_goal"/>
+                </group>
+
+                <notebook>
+                    <page string="Service Areas Follow-up">
+                        <field name="service_plan_lines">
+                            <tree>
+<!--                                <field name="plan_id" readonly="1"/>-->
+                                <field name="area"/>
+                                <field name="initial_assessment"/>
+                                <field name="initial_activities"/>
+                                <field name="initial_actor"/>
+                                <field name="initial_due_date"/>
+                                <field name="q1_activities"/>
+                                <field name="q1_actor"/>
+                                <field name="q1_due_date"/>
+                                <field name="q2_activities"/>
+                                <field name="q2_actor"/>
+                                <field name="q2_due_date"/>
+                                <field name="q3_activities"/>
+                                <field name="q3_actor"/>
+                                <field name="q3_due_date"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_child_service_plan" model="ir.actions.act_window">
+        <field name="name">Child Service Plan</field>
+        <field name="res_model">child.service.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+<!--    <menuitem id="menu_child_service_plan_root" name="Child Service Plan"/>-->
+<!--    <menuitem id="menu_child_service_plan" name="Plans" parent="menu_child_service_plan_root"/>-->
+<!--    <menuitem id="menu_action_child_service_plan" name="Service Plans"-->
+<!--              parent="menu_child_service_plan"-->
+<!--              action="action_child_service_plan"/>-->
+
+
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_dms_reported_services_tree" model="ir.ui.view">
+        <field name="name">dms.reported.services.tree</field>
+        <field name="model">dms.reported.services</field>
+        <field name="arch" type="xml">
+            <tree string="Reported Services">
+                <field name="bid"/>
+                <field name="name"/>
+                <field name="service_category"/>
+                <field name="service_detail"/>
+                <field name="ccw_phone"/>
+                <field name="service_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_dms_reported_services_form" model="ir.ui.view">
+        <field name="name">dms.reported.services.form</field>
+        <field name="model">dms.reported.services</field>
+        <field name="arch" type="xml">
+            <form string="Reported Service">
+                <group>
+                    <field name="bid"/>
+                    <field name="name"/>
+                    <field name="service_category"/>
+                    <field name="service_detail"/>
+                    <field name="ccw_phone"/>
+                    <field name="service_id"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_dms_reported_services" model="ir.actions.act_window">
+        <field name="name">Reported Services</field>
+        <field name="res_model">dms.reported.services</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Hakuna taarifa za huduma zilizoripotiwa.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+<!--    <menuitem id="menu_dms_reported_services_root" name="DMS" sequence="10"/>-->
+<!--    <menuitem id="menu_dms_reported_services"-->
+<!--              name="Reported Services"-->
+<!--              parent="menu_dms_reported_services_root"-->
+<!--              action="action_dms_reported_services"-->
+<!--              sequence="20"/>-->
+
+</odoo>

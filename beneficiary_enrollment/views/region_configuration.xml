@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    Region Section Starts -->
+    <record id="view_configuration_region_tree" model="ir.ui.view">
+        <field name="name">configuration.region.tree</field>
+        <field name="model">configuration.region</field>
+        <field name="arch" type="xml">
+            <tree string="Configuration Region">
+                <field name="region"/>
+                <field name="zone_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_configuration_region_form" model="ir.ui.view">
+        <field name="name">configuration.region.form</field>
+        <field name="model">configuration.region</field>
+        <field name="arch" type="xml">
+            <form string="Configuration Region">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="zone_id"/>
+                        </group>
+                        <group>
+                            <field name="region"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Council" name="Zone">
+                            <field name="council_line_ids">
+                                <tree editable="True">
+                                    <field name="council"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="council"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuration_region" model="ir.actions.act_window">
+        <field name="name">Configuration Region</field>
+        <field name="res_model">configuration.region</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    Region Section Starts -->
+
+</odoo>

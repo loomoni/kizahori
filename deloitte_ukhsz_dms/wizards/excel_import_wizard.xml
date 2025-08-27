@@ -1,0 +1,30 @@
+<odoo>
+    <data>
+
+        <record id="view_excel_import_wizard" model="ir.ui.view">
+            <field name="name">excel.import.wizard.form</field>
+            <field name="model">excel.import.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Excel File">
+                    <p class="o_form_text">Upload a large Excel file for processing.</p>
+                    <group>
+                        <field name="excel_file" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_import" string="Import" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <act_window id="action_excel_import_wizard"
+                    name="Import Excel"
+                    res_model="excel.import.wizard"
+                    view_mode="form"
+                    target="new"
+                    binding_model="dms.txcurr"/> <!-- Optional: bind to a menu/model -->
+
+    </data>
+</odoo>

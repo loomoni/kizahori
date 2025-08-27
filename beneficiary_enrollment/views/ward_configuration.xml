@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--   Ward Section Starts -->
+    <record id="view_configuration_ward_tree" model="ir.ui.view">
+        <field name="name">configuration.ward.tree</field>
+        <field name="model">configuration.ward</field>
+        <field name="arch" type="xml">
+            <tree string="configuration Ward">
+                <field name="ward"/>
+                <field name="council_id"/>
+                <field name="region_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_configuration_ward_form" model="ir.ui.view">
+        <field name="name">configuration.ward.form</field>
+        <field name="model">configuration.ward</field>
+        <field name="arch" type="xml">
+            <form string="Configuration Ward">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="region_id"/>
+                            <field name="council_id"/>
+                        </group>
+                        <group>
+                            <field name="ward"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Village/Street" name="Village/Street">
+                            <field name="village_line_ids">
+                                <tree editable="True">
+                                    <field name="village"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="village"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuration_ward" model="ir.actions.act_window">
+        <field name="name">Configuration Ward</field>
+        <field name="res_model">configuration.ward</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    Ward Section Starts -->
+
+</odoo>

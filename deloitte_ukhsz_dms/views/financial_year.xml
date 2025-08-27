@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_financial_year_list" model="ir.actions.act_window">
+        <field name="name">financial_years</field>
+        <field name="res_model">dms.financial.year</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="bems_financial_year_form" model="ir.ui.view">
+        <field name="name">dms.financial_year.form</field>
+        <field name="model">dms.financial.year</field>
+        <field name="arch" type="xml">
+
+            <form string="financial_year Form">
+                <header>
+                    <button name="button_send" string="Open"
+                            states="draft"
+                            class="oe_highlight"
+                            type="object"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,running,done"
+                           statusbar_colors="{'KEY_IS_STATE':'VALUE_IS_COLOR'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="state"/>
+
+                    </group>
+                    <group>
+                   <field name="financial_quarters_ids" nolabel="1" widget="one2many_list"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="bems_financial_year_tree_view" model="ir.ui.view">
+        <field name="name">financial_year.tree.view</field>
+        <field name="model">dms.financial.year</field>
+        <field name="arch" type="xml">
+            <tree string="financial_years">
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+         <record id="financial_year_quoter_tree_view" model="ir.ui.view">
+            <field name="name">financial.year.quoter</field>
+            <field name="model">financial.year.quoter</field>
+            <field name="arch" type="xml">
+                <tree string="Quoters" editable="bottom">
+                    <field name="name" />
+                    <field name="start_date" />
+                    <field name="end_date" />
+                    <field name="state" />
+                </tree>
+            </field>
+        </record>
+
+
+</odoo>

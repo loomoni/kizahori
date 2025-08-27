@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_households_tree" model="ir.ui.view">
+        <field name="name">households.profile.tree</field>
+        <field name="model">households.profile</field>
+        <field name="arch" type="xml">
+            <tree string="Households" create="false">
+                <field name="name"/>
+                <field name="caregiver_id"/>
+                <field name="household_size"/>
+                <field name="village_id"/>
+                <field name="case_worker"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_households_form" model="ir.ui.view">
+        <field name="name">beneficiary.enrollment.form</field>
+        <field name="model">households.profile</field>
+        <field name="arch" type="xml">
+            <form string="Households">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="caregiver_id"/>
+                            <field name="household_size"/>
+                        </group>
+                        <group>
+                            <field name="village_id"/>
+                            <field name="case_worker"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sibling">
+                            <field name="child_line_ids">
+                                <form string="Sibling Registration">
+                                        <sheet>
+
+                                            <field name="step" invisible="1"/>
+
+                                            <group>
+                                                <div class="step-container">
+                                                    <div class="step-line"></div>
+                                                    <div class="step-buttons">
+                                                        <t t-set="step" t-value="step"/>
+                                                        <button type="object" name="action_show_mvc"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'mvc' and 'active-step' or '' }}">
+                                                            <div class="circle">1</div>
+                                                            <span>MVC Form</span>
+                                                        </button>
+                                                        <button type="object" name="action_show_fcaa"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'fcaa' and 'active-step' or '' }}">
+                                                            <div class="circle">2</div>
+                                                            <span>FCAA</span>
+                                                        </button>
+                                                        <button type="object" name="action_show_hiv"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'hiv' and 'active-step' or '' }}">
+                                                            <div class="circle">3</div>
+                                                            <span>HIV Risk Assessment</span>
+                                                        </button>
+                                                        <button type="object" name="action_show_vac"
+                                                                class="step-button"
+                                                                t-attf-class="{{ record.step == 'vac' and 'active-step' or '' }}">
+                                                            <div class="circle">4</div>
+                                                            <span>VAC Screening</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </group>
+
+                                            <group attrs="{'invisible': [('step', '!=', 'mvc')]}">
+                                                <group>
+                                                    <field name="first_name"/>
+                                                    <field name="middle_name"/>
+                                                    <field name="last_name"/>
+                                                </group>
+                                                <group>
+                                                    <field name="sex"/>
+                                                    <field name="date_birth"/>
+                                                    <field name="birth_certificate"/>
+                                                </group>
+                                                <group>
+                                                    <field name="mvc_vulnerability" widget="many2many_tags"/>
+                                                    <field name="beneficiary_type"/>
+                                                    <field name="hei_id" attrs="{'invisible': [('beneficiary_type', '!=', 'hei')]}"/>
+                                                </group>
+                                                <group>
+                                                    <field name="child_school"/>
+                                                    <field name="primary_caregiver"/>
+                                                    <field name="case_opened"/>
+                                                </group>
+                                            </group>
+
+                                            <group attrs="{'invisible': [('step', '!=', 'fcaa')]}">
+                                                <group>
+                                                    <field name="birth_registration_certificate"/>
+                                                    <field name="certificate_number"/>
+                                                    <field name="enrolled_school"/>
+                                                    <field name="school_name"/>
+                                                </group>
+                                                <group>
+                                                    <field name="grade_level"/>
+                                                    <field name="grade_level_old_school"/>
+                                                    <field name="children_type"/>
+                                                    <field name="last_two_weeks_health"/>
+                                                </group>
+                                            </group>
+
+                                            <group attrs="{'invisible': [('step', '!=', 'hiv')]}">
+                                                <group>
+                                                    <field name="born_from_hiv_positive_mother"/>
+                                                    <field name="hei_card_number"/>
+                                                    <field name="rch_facility_name"/>
+                                                </group>
+                                                <group>
+                                                    <field name="tested_for_hiv"/>
+                                                    <field name="last_test_time"/>
+                                                    <field name="hiv_test_result"/>
+                                                </group>
+                                            </group>
+
+                                            <group attrs="{'invisible': [('step', '!=', 'vac')]}">
+                                                <group>
+                                                    <field name="physical_violence"/>
+                                                    <field name="emotional_violence"/>
+                                                    <field name="sexual_violence"/>
+                                                    <field name="exploitation_violence"/>
+                                                </group>
+                                                <group>
+                                                    <field name="feels_unsafe_at_home"/>
+                                                    <field name="fear_of_harm"/>
+                                                    <field name="suicidal_thoughts"/>
+                                                </group>
+                                            </group>
+
+                                        </sheet>
+                                    </form>
+                                <kanban>
+<!--                                    <group>-->
+<!--                                        <group>-->
+<!--                                            <field name="beneficiary_id"/>-->
+<!--                                        </group>-->
+<!--                                        <group>-->
+<!--                                            <field name="name"/>-->
+<!--                                            <field name="sex"/>-->
+<!--                                        </group>-->
+<!--                                    </group>-->
+
+
+
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="oe_kanban_global_click">
+                                                <div class="oe_kanban_details d-flex flex-column">
+                                                    <strong>
+                                                        <field name="beneficiary_id"/>
+                                                    </strong>
+                                                    <div name="tags"/>
+                                                    <ul>
+                                                        <li>Name:
+                                                            <field name="name"/>
+                                                        </li>
+                                                        <li>Sex:
+                                                            <field name="sex"/>
+                                                        </li>
+                                                        <li>DOB:
+                                                            <field name="date_of_birth"/>
+                                                        </li>
+                                                    </ul>
+
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+
+                                </kanban>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_households" model="ir.actions.act_window">
+        <field name="name">Households</field>
+        <field name="res_model">households.profile</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

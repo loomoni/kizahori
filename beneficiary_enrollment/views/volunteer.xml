@@ -1,0 +1,97 @@
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_volunteer_profile_tree" model="ir.ui.view">
+        <field name="name">volunteer.profile.tree</field>
+        <field name="model">volunteer.profile</field>
+        <field name="arch" type="xml">
+            <tree string="Volunteers">
+                <field name="volunteer_id"/>
+                <field name="first_name"/>
+                <field name="middle_name"/>
+                <field name="last_name"/>
+                <field name="ussd_pin"/>
+                <field name="name"/>
+                <field name="sex"/>
+                <field name="phone_number"/>
+<!--                <field name="village_id"/>-->
+                <field name="ward_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_volunteer_profile_form" model="ir.ui.view">
+        <field name="name">volunteer.profile.form</field>
+        <field name="model">volunteer.profile</field>
+        <field name="arch" type="xml">
+            <form string="New Volunteer">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="first_name"/>
+                            <field name="middle_name"/>
+                            <field name="last_name"/>
+                        </group>
+                        <group>
+                            <field name="sex"/>
+                            <field name="year_of_birth"/>
+                            <field name="education_level"/>
+                        </group>
+                        <group>
+                            <field name="zone_id"/>
+                            <field name="region_id"/>
+                            <field name="council_id"/>
+                            <field name="ward_id"/>
+                        </group>
+                        <group>
+<!--                            <field name="village_id"/>-->
+                            <field name="nin_voter_id"/>
+<!--                            <field name="registration_type"/>-->
+                        </group>
+                        <group>
+<!--                            <field name="volunteer_type"/>-->
+                            <field name="ussd_pin"/>
+                            <field name="phone_number"/>
+                        </group>
+                        <group>
+                            <field name="mobile_operator"/>
+                            <field name="has_mobile_money"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Action Window -->
+    <record id="action_volunteer_profile" model="ir.actions.act_window">
+        <field name="name">Volunteers</field>
+        <field name="res_model">volunteer.profile</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first volunteer profile</p>
+        </field>
+    </record>
+
+    <!-- Menu Volunteer -->
+    <menuitem id="menu_volunteer_root"
+              name="Volunteers"
+              sequence="57"
+              groups="beneficiary_enrollment.health_informatics_coordinator"
+    />
+
+    <menuitem id="menu_volunteer_main" name="Volunteers"
+              parent="menu_volunteer_root"
+              sequence="57"
+              action="action_volunteer_profile"/>
+</odoo>

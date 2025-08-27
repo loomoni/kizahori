@@ -1,0 +1,60 @@
+<odoo>
+    <record id="view_beneficiary_profile_tree" model="ir.ui.view">
+        <field name="name">beneficiary.profile.tree</field>
+        <field name="model">beneficiary.profile</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="bid"/>
+                <field name="name"/>
+                <field name="date_birth"/>
+                <field name="sex"/>
+                <field name="village_id"/>
+                <field name="ward_id"/>
+                <field name="state"/>
+                <field name="council_id" optional="hide"/>
+                <field name="short_bid" optional="hide"/>
+                <field name="type" optional="hide"/>
+                <field name="ctc_id" optional="hide"/>
+                <field name="hei_id" optional="hide"/>
+                <field name="caregiver_bid" optional="hide"/>
+                <field name="enrollment_date" optional="hide"/>
+                <field name="ccw_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_beneficiary_profile_form" model="ir.ui.view">
+        <field name="name">beneficiary.profile.form</field>
+        <field name="model">beneficiary.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+
+
+<!--                    <group string="Caregiver Info">-->
+<!--                        <field name="bid"/>-->
+<!--                        <field name="name"/>-->
+<!--                    </group>-->
+
+                    <!--                    <group string="Child Info">-->
+                    <!--                        <field name="name"/>-->
+                    <!--                        <field name="middle_name"/>-->
+                    <!--                        <field name="last_name"/>-->
+                    <!--                        <field name="gender"/>-->
+                    <!--                        <field name="date_birth"/>-->
+                    <!--                        <field name="birth_certificate"/>-->
+                    <!--                    </group>-->
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_beneficiary_profile" model="ir.actions.act_window">
+        <field name="name">Beneficiary Profiles</field>
+        <field name="res_model">beneficiary.profile</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

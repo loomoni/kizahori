@@ -1,0 +1,141 @@
+<odoo>
+<!--    <record id="view_caregiver_form" model="ir.ui.view">-->
+<!--        <field name="name">caregiver.registration.form</field>-->
+<!--        <field name="model">caregiver.registration</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form>-->
+                <!-- Step Buttons -->
+
+                <!--        <div class="oe_button_box" name="button_box">-->
+                <!--          <button type="object" name="action_show_mvc" class="btn btn-primary" string="1 MVC Form"/>-->
+                <!--          <button type="object" name="action_show_fcaa" class="btn btn-secondary" string="2 FCAA"/>-->
+                <!--          <button type="object" name="action_show_hrsaa" class="btn btn-secondary" string="3 HRSAA"/>-->
+                <!--          <button type="object" name="action_show_gbv" class="btn btn-secondary" string="4 GBV Screening"/>-->
+                <!--        </div>-->
+
+<!--                <sheet>-->
+
+
+                    <!--                <div class="step-buttons" style="margin-bottom: 15px;">-->
+                    <!--                    <button type="object" name="action_show_mvc" class="btn step-btn"-->
+                    <!--                            attrs="{'class': [('step','=','mvc')]}">-->
+                    <!--                        <span class="step-circle">1</span>-->
+                    <!--                        MVC Form-->
+                    <!--                    </button>-->
+                    <!--                    <button type="object" name="action_show_fcaa" class="btn step-btn"-->
+                    <!--                            attrs="{'class': [('step','=','fcaa')]}">-->
+                    <!--                        <span class="step-circle">2</span>-->
+                    <!--                        FCAA-->
+                    <!--                    </button>-->
+                    <!--                    <button type="object" name="action_show_hrsaa" class="btn step-btn"-->
+                    <!--                            attrs="{'class': [('step','=','hrsaa')]}">-->
+                    <!--                        <span class="step-circle">3</span>-->
+                    <!--                        HRSAA-->
+                    <!--                    </button>-->
+                    <!--                    <button type="object" name="action_show_gbv" class="btn step-btn"-->
+                    <!--                            attrs="{'class': [('step','=','gbv')]}">-->
+                    <!--                        <span class="step-circle">4</span>-->
+                    <!--                        GBV-->
+                    <!--                    </button>-->
+                    <!--                </div>-->
+
+
+<!--                    <div class="step-container">-->
+<!--                        <div class="step-line"></div>-->
+<!--                        <div class="step-buttons">-->
+<!--                            <t t-set="step" t-value="step"/>-->
+<!--                            <button type="object" name="action_show_mvc"-->
+<!--                                    class="step-button"-->
+<!--                                    t-attf-class="{{ record.step == 'mvc' and 'active-step' or '' }}">-->
+<!--                                <div class="circle">1</div>-->
+<!--                                <span>MVC Form</span>-->
+<!--                            </button>-->
+<!--                            <button type="object" name="action_show_fcaa"-->
+<!--                                    class="step-button"-->
+<!--                                    t-attf-class="{{ record.step == 'fcaa' and 'active-step' or '' }}">-->
+<!--                                <div class="circle">2</div>-->
+<!--                                <span>FCAA</span>-->
+<!--                            </button>-->
+<!--                            <button type="object" name="action_show_hrsaa"-->
+<!--                                    class="step-button"-->
+<!--                                    t-attf-class="{{ record.step == 'hrsaa' and 'active-step' or '' }}">-->
+<!--                                <div class="circle">3</div>-->
+<!--                                <span>HRSAA</span>-->
+<!--                            </button>-->
+<!--                            <button type="object" name="action_show_gbv"-->
+<!--                                    class="step-button"-->
+<!--                                    t-attf-class="{{ record.step == 'gbv' and 'active-step' or '' }}">-->
+<!--                                <div class="circle">4</div>-->
+<!--                                <span>GBV</span>-->
+<!--                            </button>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    &lt;!&ndash; MVC Fields &ndash;&gt;-->
+<!--                    <field name="step" invisible="True"/>-->
+<!--                    <group attrs="{'invisible': [('step', '!=', 'mvc')]}">-->
+<!--                        <group>-->
+<!--                            <field name="first_name"/>-->
+<!--                            <field name="middle_name"/>-->
+<!--                        </group>-->
+<!--                        <group>-->
+<!--                            <field name="last_name"/>-->
+<!--                            <field name="sex"/>-->
+<!--                        </group>-->
+<!--                        <group>-->
+<!--                            <field name="year_of_birth"/>-->
+<!--                            <field name="phone_number"/>-->
+
+<!--                        </group>-->
+<!--                        <group>-->
+<!--                            <field name="type_mvc_household"/>-->
+<!--                            <field name="employment_status"/>-->
+<!--                        </group>-->
+<!--                        <group>-->
+<!--                            <field name="has_insurance"/>-->
+<!--                            <field name="vulnerability"/>-->
+
+<!--                        </group>-->
+<!--                        <group>-->
+<!--                            <field name="ctc_id"/>-->
+<!--                            <field name="children_count"/>-->
+<!--                        </group>-->
+
+<!--                    </group>-->
+
+<!--                    &lt;!&ndash; FCAA Fields &ndash;&gt;-->
+<!--                    <group attrs="{'invisible': [('step', '!=', 'fcaa')]}">-->
+<!--                        <field name="marital_status"/>-->
+<!--                        <field name="education_level"/>-->
+<!--                        <field name="has_disability"/>-->
+<!--                    </group>-->
+
+
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_caregiver" model="ir.actions.act_window">-->
+<!--        <field name="name">Caregiver</field>-->
+<!--        <field name="res_model">caregiver.registration</field>-->
+<!--        <field name="view_mode">form,tree</field>-->
+<!--    </record>-->
+
+<!--    <menuitem id="menu_caregiver_root" parent="enrollment_registration_menu" name="Caregiver"/>-->
+<!--    <menuitem id="menu_caregiver" name="Registrations" parent="menu_caregiver_root" action="action_caregiver"/>-->
+<!--    -->
+
+   <template id="custom_web_title" inherit_id="web.layout">
+        <xpath expr="//title" position="replace">
+            <title>UKHSZP</title>
+        </xpath>
+    </template>
+
+     <template id="custom_web_favicon" inherit_id="web.layout">
+        <xpath expr="//link[@rel='shortcut icon']" position="replace">
+            <link rel="shortcut icon" type="image/x-icon" href="/beneficiary_enrollment/static/src/img/favicon.JPG"/>
+        </xpath>
+    </template>
+
+</odoo>

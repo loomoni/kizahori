@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="view_import_file_line_form" model="ir.ui.view">
+            <field name="name">import.file.wiz.form</field>
+            <field name="model">import.file.wiz</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        Upload File
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="filename" invisible="1"/>
+                            <field name="file_id" readonly="1"/>
+                            <field name="import_file" widget="binary" filename="filename"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="upload_file" type="object" string="Import" class="btn-primary"/>
+                        <button string="cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

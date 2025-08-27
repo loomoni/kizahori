@@ -1,0 +1,52 @@
+{
+    'name': 'Beneficiary_Enrolment',
+    'version': '15.0.1.1.1',
+    'summary': """Custom Beneficiary modules""",
+    'description': "To customize some of the reports in Beneficiary",
+    'author': 'Loomoni',
+    'company': 'Moni Technology Solutions',
+    'website': "https://monitech.co.tz",
+    'depends': ['base', 'mail', 'deloitte_ukhsz_dms'],
+
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/remove_login_brand.xml',
+        'views/registrations.xml',
+        'views/country_configuration.xml',
+        'views/region_configuration.xml',
+        'views/ward_configuration.xml',
+        'views/views.xml',
+        'views/case_closure_views.xml',
+        'views/volunteer.xml',
+        'views/configuration.xml',
+        'views/households.xml',
+        'views/beneficiary.xml',
+        'views/assessment.xml',
+        'views/report.xml',
+        'views/beneficiary_profile_views.xml',
+        'views/case_plan.xml',
+        'views/clhiv_profile_views.xml',
+        'views/hei_profile_views.xml',
+        'views/pwlhiv_profile_views.xml',
+        'views/hto_facility_visit_configuration.xml',
+        'views/hto_facility_visit.xml',
+        'views/res_users_views.xml',
+        'views/offer_register.xml',
+        'views/child_service_plan.xml',
+        'views/cso_configuration_views.xml',
+        'views/ecd_profile_views.xml',
+        'views/menu.xml',
+
+    ],
+
+    'assets': {
+        'web.assets_backend': [
+            'beneficiary_enrollment/static/src/css/caregiver_steps.css',
+        ],
+    },
+
+    'installable': True,
+    'auto_install': False,
+    'application': True,
+}

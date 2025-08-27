@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_users_form_inherit_location" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.location</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='login']" position="after">
+                <group string="Location Details">
+                    <field name="is_cso"/>
+                    <field name="cso_id" attrs="{'invisible': [('is_cso', '!=', True)]}"
+                           options="{'no_create': True, 'no_edit': True}"/>
+                    <field name="zone_id" options="{'no_create': True, 'no_edit': True}"/>
+                    <field name="region_id" options="{'no_create': True}" widget="many2many_tags"/>
+                    <field name="council_id" options="{'no_create': True}" widget="many2many_tags"/>
+
+                    <!--                    <field name="region_id" options="{'no_create': True, 'no_edit': True}"/>-->
+                    <!--                    <field name="council_id" options="{'no_create': True, 'no_edit': True}"/>-->
+                    <!--                    <field name="ward_id"/>-->
+                    <!--                    <field name="village_id"/>-->
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

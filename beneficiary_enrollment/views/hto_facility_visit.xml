@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_hto_facility_visit_tree" model="ir.ui.view">
+        <field name="name">hto.facility.visit.tree</field>
+        <field name="model">hto.facility.visity</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date_visit"/>
+                <field name="facility_name"/>
+                <field name="hfr_code"/>
+                <field name="region"/>
+                <field name="council"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_hto_facility_visit_form" model="ir.ui.view">
+        <field name="name">hto.facility.visit.form</field>
+        <field name="model">hto.facility.visity</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group string="Visit Information" col="4">
+                        <field name="region"/>
+                        <field name="council"/>
+                        <field name="date_visit"/>
+                        <field name="date_next_visit"/>
+                        <field name="facility_name"/>
+                        <field name="hfr_code"/>
+                    </group>
+
+                    <notebook>
+                        <page string="NIP Staff">
+                            <field name="nip_staff_lines_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="position"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Facility Staff">
+                            <field name="facility_staff_lines_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="position"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Referrals">
+                            <field name="referral_lines_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+
+                                <form string="Referral Line">
+                                    <sheet>
+                                        <group>
+                                            <field name="name"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Beneficiaries ID">
+                                                <field name="referral_beneficiary_lies_ids">
+                                                    <tree editable="bottom">
+                                                        <field name="beneficiary_id"/>
+                                                    </tree>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+                         <page string="HVL Sample collection Referrals">
+                            <field name="hvl_sample_lines_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+
+                                <form string="Beneficiary Line">
+                                    <sheet>
+                                        <group>
+                                            <field name="name"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Beneficiaries ID">
+                                                <field name="hvl_sample_beneficiary_lies_ids">
+                                                    <tree editable="bottom">
+                                                        <field name="beneficiary_id"/>
+                                                        <field name="reason"/>
+                                                    </tree>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="AEC initiation Referrals">
+                            <field name="aec_lines_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+
+                                <form string="AEC Line">
+                                    <sheet>
+                                        <group>
+                                            <field name="name"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Beneficiaries ID">
+                                                <field name="hvl_sample_beneficiary_lies_ids">
+                                                    <tree editable="bottom">
+                                                        <field name="beneficiary_id"/>
+                                                        <field name="reason"/>
+                                                    </tree>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+
+                            </field>
+                        </page>
+
+                        <page string="TB Prevention Therapy (TPT)">
+                            <field name="tbp_lines_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+
+                                <form string="TPT Line">
+                                    <sheet>
+                                        <group>
+                                            <field name="name"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Beneficiaries ID">
+                                                <field name="tbp_beneficiary_lies_ids">
+                                                    <tree editable="bottom">
+                                                        <field name="beneficiary_id"/>
+                                                        <field name="reason"/>
+                                                    </tree>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+
+                            </field>
+                        </page>
+
+                        <page string="DBS Test">
+                            <field name="dbs_lines_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+
+                                <form string="DBS Line">
+                                    <sheet>
+                                        <group>
+                                            <field name="name"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Beneficiaries ID">
+                                                <field name="dbs_beneficiary_lies_ids">
+                                                    <tree editable="bottom">
+                                                        <field name="beneficiary_id"/>
+                                                        <field name="reason"/>
+                                                    </tree>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+
+                            </field>
+                        </page>
+
+                        <page string="PMTCT Test">
+                            <field name="pmtct_lines_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+
+                                <form string="DBS Line">
+                                    <sheet>
+                                        <group>
+                                            <field name="name"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Beneficiaries ID">
+                                                <field name="pmtct_beneficiary_lies_ids">
+                                                    <tree editable="bottom">
+                                                        <field name="beneficiary_id"/>
+                                                        <field name="reason"/>
+                                                    </tree>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+
+                            </field>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hto_facility_visit" model="ir.actions.act_window">
+        <field name="name">Facility Visit</field>
+        <field name="res_model">hto.facility.visity</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <!--    <menuitem id="menu_hto_facility_visit"-->
+    <!--              name="HTO Facility Visit"-->
+    <!--              parent="menu_root_configuration"-->
+    <!--              action="action_hto_facility_visit"/>-->
+
+</odoo>
